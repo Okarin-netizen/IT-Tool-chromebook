@@ -1,10 +1,10 @@
 /* The shared look is in ../shared/css/base.css. This file sets the tool's colors and layout. */
 :root {
-  --bg: #f4f5f7;
+  --bg: #f2f1ee;
   --bar: #ffffff;
-  --text: #1d2228;
-  --muted: #5f6670;
-  --line: #dcdfe4;
+  --text: #111418;
+  --muted: #5c5f66;
+  --line: #dad7d0;
   --accent: #6a4c93; /* the tool's color: also in icon.svg, manifest.webmanifest and theme-color */
   --accent-dark: #553c78;
   --accent-soft: color-mix(in srgb, var(--accent) 12%, #fff);
@@ -43,10 +43,10 @@ body {
   white-space: nowrap;
 }
 
-.btn.icon { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; }
+#swap { min-height: 40px; }
 
 /* Kinds of units as a segmented control, like 日付の計算. */
-.tabs { display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.tabs { display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .tab {
   min-height: 34px;
   padding: 0 12px;
@@ -74,7 +74,7 @@ body {
 
 .card {
   padding: 20px 24px;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--surface);
   box-shadow: 0 1px 3px rgba(0,0,0,.1);
   display: flex;
@@ -89,7 +89,7 @@ input[type="text"], select {
   min-height: 44px;
   padding: 0 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -102,7 +102,7 @@ input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); ou
 
 .result {
   padding: 22px 16px;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--accent-soft);
   text-align: center;
 }

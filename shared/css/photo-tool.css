@@ -41,7 +41,7 @@ body {
   max-width: 600px;
   margin: 40px auto;
   background: var(--surface);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 24px 28px;
   line-height: 1.7;
   box-shadow: 0 1px 3px rgba(0,0,0,.1);
@@ -62,7 +62,7 @@ body {
   flex-direction: column;
   gap: 10px;
   padding: 16px 18px;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--surface);
   box-shadow: 0 1px 3px rgba(0,0,0,.1);
 }
@@ -78,7 +78,7 @@ body {
   min-height: 36px;
   padding: 0 8px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -96,7 +96,7 @@ body {
 .slider output { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* Switches as a segmented control. */
-.tabs { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.tabs { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .tab {
   flex: 1;
   min-height: 34px;

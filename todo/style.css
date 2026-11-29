@@ -1,10 +1,10 @@
 :root {
-  --bg: #f4f5f7;
+  --bg: #f2f1ee;
   --bar: #ffffff;
   --card: #ffffff;
-  --text: #1d2228;
-  --muted: #5f6670;
-  --line: #dcdfe4;
+  --text: #111418;
+  --muted: #5c5f66;
+  --line: #dad7d0;
   --accent: #2b8463;
   --accent-dark: #226b50;
   --accent-soft: color-mix(in srgb, var(--accent) 12%, #fff);
@@ -50,7 +50,7 @@ body {
 .btn.small { min-height: 30px; font-size: 13px; }
 
 .field { display: flex; align-items: center; gap: 6px; font-size: 14px; }
-.field select { min-height: 32px; font: inherit; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+.field select { min-height: 32px; font: inherit; padding: 0 6px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); }
 .field.check { cursor: pointer; }
 
 .layout {
@@ -65,7 +65,7 @@ body {
 
 .panel {
   background: var(--card);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 16px;
   box-shadow: 0 1px 3px rgba(0,0,0,.1);
 }
@@ -126,7 +126,7 @@ body {
   min-height: 36px;
   padding: 0 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
   font: inherit;
   font-size: 14px;
   background: var(--surface);
@@ -144,7 +144,7 @@ body {
   padding: 8px 10px;
   border: 1px solid var(--line);
   border-left: 4px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
 }
 .task.overdue { border-left-color: var(--danger); }
 .task.soon { border-left-color: var(--warn); }

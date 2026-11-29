@@ -1,14 +1,14 @@
 /*! かおトリ v1.6.1 | (c) 2026 技術 岡田 | MIT License */
 :root{
   /* The shared look is in ../shared/css/base.css (which also switches these to dark colors) and ../shared/css/kao-common.css. */
-  --bg:#f4f5f7; --bar:#ffffff; --text:#1d2228; --muted:#5f6670; --line:#dcdfe4;
+  --bg: #f2f1ee; --bar:#ffffff; --text: #111418; --muted: #5c5f66; --line: #dad7d0;
   --accent:#1f7a5a; /* the tool's color: also in icon.svg, manifest.webmanifest and theme-color */
   --accent-dark:#175c44; --accent-text:#ffffff;
   --accent-soft:color-mix(in srgb, var(--accent) 12%, #fff);
   /* Names this tool's own rules use, kept as aliases of the shared ones. */
   --panel:var(--surface); --ink:var(--text); --accent-ink:var(--accent-text);
   --warn:#c2410c; --off:#9aa3ae; --face:#16a34a; --face-off:#ef4444; --manual:#2563eb;
-  --radius:10px;
+  --radius:6px;
   font-family:system-ui,"Noto Sans JP",sans-serif;
 }
 .photolist{list-style:none;margin:8px 0;padding:0;max-height:160px;overflow:auto}
@@ -25,18 +25,18 @@
 #photoView{display:flex;flex-direction:column;flex:1;min-height:0}
 #photoView[hidden]{display:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;padding:14px}
-.fcard{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;cursor:pointer;text-align:center;position:relative}
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius: 4px;padding:6px;cursor:pointer;text-align:center;position:relative}
 .fcard:hover{border-color:var(--accent)}
 .fcard canvas{width:100%;height:auto;display:block;background:#eee;border-radius:4px}
 .fcard .fn{font-size:13px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fcard .no{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:0 6px;border-radius:8px}
-.fcard .adjmark{position:absolute;top:8px;right:8px;background:var(--manual);color:#fff;font-size:10px;padding:0 5px;border-radius:8px}
+.fcard .no{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:0 6px;border-radius: 4px}
+.fcard .adjmark{position:absolute;top:8px;right:8px;background:var(--manual);color:#fff;font-size:10px;padding:0 5px;border-radius: 4px}
 .grid.wide{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .grid-head{grid-column:1/-1;font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding:4px 0}
 .adj{display:flex;flex-direction:column;width:min(980px,96vw);max-height:94vh}
 .adj-head{display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
 .adj-body{display:grid;grid-template-columns:1fr 280px;gap:14px;padding:14px;min-height:0;overflow:auto}
-.adj-canvas-wrap{background:#2b2f36;border-radius:8px;display:grid;place-items:center;padding:12px;min-height:420px}
+.adj-canvas-wrap{background:#2b2f36;border-radius: 4px;display:grid;place-items:center;padding:12px;min-height:420px}
 .adj-canvas-wrap canvas{max-width:100%;max-height:70vh;cursor:move;background:#fff;box-shadow:0 0 0 1px #000}
 .adj-ctrl label{display:block;font-size:13.5px;color:var(--muted)}
 .adj-ctrl input[type=text]{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;margin:3px 0 10px}
@@ -59,14 +59,14 @@
 
 /* 人ごとに分ける */
 .people-bar{background:var(--panel);border-bottom:1px solid var(--line);padding:10px 14px}
-.people-note{display:flex;flex-direction:column;gap:2px;background:var(--accent-soft);border-radius:8px;padding:8px 12px;font-size:13.5px;color:var(--ink)}
+.people-note{display:flex;flex-direction:column;gap:2px;background:var(--accent-soft);border-radius: 4px;padding:8px 12px;font-size:13.5px;color:var(--ink)}
 .people-note strong{color:var(--accent)}
 .people-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .inline-field{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .inline-field select{padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
 .people{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .people-sub{font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 0 4px;margin-top:6px}
-.pgroup{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.pgroup{background:var(--panel);border:1px solid var(--line);border-radius: 6px;padding:8px 10px}
 .pgroup.over{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 .phead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .phead .prep{width:40px;height:40px;border-radius:50%}

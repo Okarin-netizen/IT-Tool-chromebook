@@ -1,11 +1,11 @@
 :root {
   --accent-soft: color-mix(in srgb, var(--accent) 14%, #fff);
-  --bg: #f4f5f7;
+  --bg: #f2f1ee;
   --bar: #ffffff;
   --card: #ffffff;
-  --text: #1d2228;
-  --muted: #5f6670;
-  --line: #dcdfe4;
+  --text: #111418;
+  --muted: #5c5f66;
+  --line: #dad7d0;
   --accent: #c03a2a;
   --accent-dark: #a03022;
   --accent-text: #ffffff;
@@ -59,12 +59,12 @@ body {
 .btn.chip { border-radius: 999px; }
 .btn.chip.selected { border-color: var(--accent); color: var(--accent); font-weight: bold; }
 
-.tabs { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 10px; }
+.tabs { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 6px; }
 .tab {
   min-height: 32px;
   padding: 0 12px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 4px;
   background: transparent;
   color: var(--muted);
   font: inherit;
@@ -122,7 +122,7 @@ body.done .display { animation: blink 1s steps(2, start) infinite; color: var(--
   min-height: 36px;
   font: inherit;
   padding: 0 8px;
-  border-radius: 8px;
+  border-radius: 4px;
   border: 1px solid var(--line);
   background: #fff;
   color: var(--text);
@@ -148,7 +148,7 @@ body.exam.running .presets, body.exam.running .custom { display: none; }
 .settings {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 8px 16px;
 }
 .settings summary { cursor: pointer; font-size: 14px; }
@@ -163,7 +163,7 @@ body.exam.running .presets, body.exam.running .custom { display: none; }
   padding: 8px 16px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 6px;
   font-variant-numeric: tabular-nums;
 }
 .laps li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--line); }
@@ -235,15 +235,15 @@ body.fullscreen.exam .dial { width: min(60vw, 50vh); }
 body { --accent-soft: color-mix(in srgb, var(--accent) 16%, var(--card)); }
 
 /* Mode switch as a segmented control, like the system apps. */
-.tabs { gap: 0; padding: 0; background: transparent; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.tabs { gap: 0; padding: 0; background: transparent; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .tab { min-height: 34px; padding: 0 16px; border-radius: 0; font-weight: 500; }
 .tab + .tab { border-left: 1px solid var(--line); }
 .tab[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; box-shadow: none; }
 .track, .ring { stroke-width: 8; }
 .display { font-weight: 500; }
 .phase { font-size: 16px; font-weight: 600; }
-.btn.big { min-height: 44px; border-radius: 10px; padding: 0 24px; }
-.settings, .laps { border-radius: 8px; }
+.btn.big { min-height: 44px; border-radius: 6px; padding: 0 24px; }
+.settings, .laps { border-radius: 4px; }
 
 /* An 11.6-inch Chromebook leaves about 650px for the page: keep 「時間の設定」 on screen. */
 @media (max-height: 700px) {

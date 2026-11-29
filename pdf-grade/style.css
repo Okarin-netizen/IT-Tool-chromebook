@@ -1,11 +1,11 @@
 :root {
   --accent-dark: #923c74;
   --accent-soft: color-mix(in srgb, var(--accent) 14%, #fff);
-  --bg: #f4f5f7;
+  --bg: #f2f1ee;
   --bar: #ffffff;
-  --text: #1d2228;
-  --muted: #5f6670;
-  --line: #dcdfe4;
+  --text: #111418;
+  --muted: #5c5f66;
+  --line: #dad7d0;
   --accent: #b04a8c;
   --accent-text: #ffffff;
   --select: #3565c9;
@@ -50,7 +50,7 @@ body {
 .btn.icon { font-size: 18px; }
 
 .field { display: flex; align-items: center; gap: 6px; font-size: 14px; }
-.field select { min-height: 36px; font: inherit; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line); }
+.field select { min-height: 36px; font: inherit; padding: 0 6px; border-radius: 4px; border: 1px solid var(--line); }
 
 .colors { display: flex; gap: 6px; }
 .swatch {
@@ -78,7 +78,7 @@ body {
   padding: 12px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 6px;
   box-shadow: 0 6px 20px rgba(0,0,0,.18);
 }
 .menu-title { font-size: 12px; color: var(--muted); margin: 4px 0 6px; }
@@ -90,7 +90,7 @@ body {
   padding: 0 8px;
   font: inherit;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
 }
 .stamp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .stamp-choice {
@@ -100,7 +100,7 @@ body {
   height: 58px;
   padding: 4px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--surface);
   cursor: pointer;
 }
@@ -118,7 +118,7 @@ body {
   font-size: 14px;
   padding: 6px 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
@@ -134,7 +134,7 @@ body {
   font-size: 14px;
   padding: 0 8px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--surface);
   color: var(--text);
 }
@@ -162,7 +162,7 @@ body.show-files .files-panel { display: flex; }
   align-items: center;
   gap: 4px;
   padding: 2px;
-  border-radius: 8px;
+  border-radius: 4px;
   counter-increment: file;
 }
 .file-row.current { background: var(--accent-soft); }
@@ -213,7 +213,7 @@ body.show-files .files-panel { display: flex; }
   max-width: 600px;
   margin: 40px auto;
   background: var(--surface);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 24px 28px;
   line-height: 1.7;
   box-shadow: 0 1px 3px rgba(0,0,0,.1);
@@ -347,7 +347,7 @@ body[data-tool="area"] .page canvas.ink { cursor: crosshair; }
 
 /* ---------- carrying on from last time ---------- */
 
-.resume { margin: 0 0 16px; padding: 12px 16px; border-radius: 10px; background: var(--accent-soft); }
+.resume { margin: 0 0 16px; padding: 12px 16px; border-radius: 6px; background: var(--accent-soft); }
 .resume p { margin: 0 0 8px; }
 .resume-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
 /* Room below the last answer, so 次の人 can bring each one to the top of the screen. */

@@ -1,11 +1,11 @@
 /* The shared look is in ../shared/css/base.css and ../shared/css/photo-tool.css (the layout the
    photo tools share). This file sets the tool's colors and anything only it has. */
 :root {
-  --bg: #f4f5f7;
+  --bg: #f2f1ee;
   --bar: #ffffff;
-  --text: #1d2228;
-  --muted: #5f6670;
-  --line: #dcdfe4;
+  --text: #111418;
+  --muted: #5c5f66;
+  --line: #dad7d0;
   --accent: #c4533a; /* the tool's color: also in icon.svg, manifest.webmanifest and theme-color */
   --accent-dark: #a0432e;
   --accent-soft: color-mix(in srgb, var(--accent) 12%, #fff);
@@ -18,7 +18,7 @@
   overflow: auto;
 }
 .frames { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
-.frame { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border-radius: 8px; background: var(--subtle); font-size: 12px; color: var(--muted); }
+.frame { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border-radius: 4px; background: var(--subtle); font-size: 12px; color: var(--muted); }
 .frame.current { outline: 2px solid var(--accent); }
 .frame canvas { width: 80px; height: 60px; object-fit: contain; background: #fff; border-radius: 4px; }
 .frame .buttons { display: flex; gap: 2px; }

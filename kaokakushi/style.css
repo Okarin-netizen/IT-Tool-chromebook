@@ -1,14 +1,14 @@
 /*! かおかくし v1.0.1 | (c) 2026 技術 岡田 | MIT License */
 :root{
   /* The shared look is in ../shared/css/base.css (which also switches these to dark colors) and ../shared/css/kao-common.css. */
-  --bg:#f4f5f7; --bar:#ffffff; --text:#1d2228; --muted:#5f6670; --line:#dcdfe4;
+  --bg: #f2f1ee; --bar:#ffffff; --text: #111418; --muted: #5c5f66; --line: #dad7d0;
   --accent:#c2571a; /* the tool's color: also in icon.svg, manifest.webmanifest and theme-color */
   --accent-dark:#9a4514; --accent-text:#ffffff;
   --accent-soft:color-mix(in srgb, var(--accent) 12%, #fff);
   /* Names this tool's own rules use, kept as aliases of the shared ones. */
   --panel:var(--surface); --ink:var(--text); --accent-ink:var(--accent-text);
   --warn:#c2410c; --off:#9aa3ae; --face:#16a34a; --face-off:#ef4444; --manual:#2563eb;
-  --radius:10px;
+  --radius:6px;
   font-family:system-ui,"Noto Sans JP",sans-serif;
 }
 .about{padding:20px 24px;max-width:540px}
@@ -29,7 +29,7 @@ input[type=color]{width:100%;height:32px;margin-top:3px;border:1px solid var(--l
 .listhead{display:flex;align-items:center;gap:6px;position:sticky;top:-8px;background:var(--panel);padding:4px 0;z-index:1}
 .listbox .hint.inline{margin:2px 0 8px}
 .tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
-.tcard{border:2px solid var(--line);border-radius:8px;padding:4px;text-align:center;font-size:11.5px;cursor:pointer;background:#fff;position:relative}
+.tcard{border:2px solid var(--line);border-radius: 4px;padding:4px;text-align:center;font-size:11.5px;cursor:pointer;background:#fff;position:relative}
 .tcard canvas{width:100%;aspect-ratio:1;display:block;border-radius:4px;background:#ddd;object-fit:cover}
 .tcard.on{border-color:var(--face)}
 .tcard.off{border-color:var(--face-off);opacity:.75}

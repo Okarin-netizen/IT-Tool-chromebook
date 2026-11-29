@@ -1,10 +1,10 @@
 /* The shared look is in ../shared/css/base.css. This file sets the tool's colors and layout. */
 :root {
-  --bg: #f4f5f7;
+  --bg: #f2f1ee;
   --bar: #ffffff;
-  --text: #1d2228;
-  --muted: #5f6670;
-  --line: #dcdfe4;
+  --text: #111418;
+  --muted: #5c5f66;
+  --line: #dad7d0;
   --accent: #6b7d2a; /* the tool's color: also in icon.svg, manifest.webmanifest and theme-color */
   --accent-dark: #55641f;
   --accent-soft: color-mix(in srgb, var(--accent) 12%, #fff);
@@ -60,7 +60,7 @@ body {
   flex-direction: column;
   gap: 10px;
   padding: 18px 20px;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--surface);
   box-shadow: 0 1px 3px rgba(0,0,0,.1);
 }
@@ -71,7 +71,7 @@ body {
   min-height: 36px;
   padding: 0 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -89,7 +89,7 @@ select, #title {
   min-height: 36px;
   padding: 0 8px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -100,7 +100,7 @@ select, #title {
 select:focus-visible, #title:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
 
 /* Switches as a segmented control, like the timer. */
-.tabs { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.tabs { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .tab {
   min-height: 34px;
   padding: 0 14px;
