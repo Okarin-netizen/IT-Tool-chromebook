@@ -68,6 +68,9 @@ a { color: var(--accent); }
   background: var(--side);
   border-right: 1px solid var(--line);
 }
+/* Nothing in the menu may be squeezed when the screen is short (11.6-inch: about 650px):
+   the menu scrolls instead. */
+.side > * { flex-shrink: 0; }
 .logo {
   display: block;
   margin: 0 8px 14px;
@@ -117,9 +120,12 @@ a { color: var(--accent); }
 .nav-label { margin: 0 8px 4px; color: var(--muted); font-size: 12px; font-weight: 700; }
 /* 11.6-inch Chromebook (about 650px tall inside the browser): keep the whole menu on screen */
 @media (max-height: 720px) {
+  .side { padding-top: 14px; }
+  .logo { margin-bottom: 10px; }
+  .search { margin-bottom: 8px; }
   .nav a { min-height: 32px; }
-  .sep { margin: 6px 4px; }
-  .meta { padding-top: 4px; line-height: 1.55; }
+  .sep { margin: 5px 4px; }
+  .side .meta { padding-top: 4px; line-height: 1.55; }
 }
 .meta { margin: auto 0 0; padding: 16px 8px 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .meta a { color: inherit; }
@@ -225,14 +231,16 @@ body[data-view="teacher"] .for, body[data-view="student"] .for { display: none; 
   background: none;
   color: var(--muted);
   cursor: pointer;
-  opacity: .5;
+  opacity: .75; /* about 3.7:1 on a white card: easy to see without being loud */
 }
 .star svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .apps li:hover .star, .star:focus-visible, .star[aria-pressed="true"] { opacity: 1; }
 /* Touch screens (Chromebook tablet mode): bigger shortcuts and stars */
 @media (pointer: coarse) {
-  .tasks a { min-height: 40px; }
-  .star { width: 44px; height: 44px; top: 2px; right: 2px; opacity: .7; }
+  .tasks a { min-height: 44px; }
+  .star { width: 44px; height: 44px; top: 2px; right: 2px; opacity: .85; }
+  .search { height: 44px; }
+  .nav a { min-height: 44px; }
 }
 .star:hover { background: var(--hover); color: var(--text); }
 .star:focus-visible { outline: 2px solid var(--accent); }

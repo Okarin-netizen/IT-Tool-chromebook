@@ -54,7 +54,7 @@ h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .drop{display:block;border:2px dashed var(--line);border-radius:var(--radius);padding:16px;text-align:center;cursor:pointer;color:var(--muted);transition:.15s}
 .drop strong{color:var(--accent);display:block}
 .drop.over,.drop:hover{border-color:var(--accent);background:var(--accent-soft)}
-.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.seg{display:flex;border:1px solid var(--line);border-radius: 4px;overflow:hidden;margin-bottom:8px}
 .seg-btn{flex:1;border:0;background:var(--surface);padding:7px 8px;cursor:pointer;white-space:nowrap}
 .seg-btn.active{background:var(--accent);color:var(--accent-ink)}
 .more{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
@@ -64,7 +64,7 @@ h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line);background:var(--panel)}
 .tab{border:0;background:none;padding:8px 14px;border-bottom:3px solid transparent;cursor:pointer;color:var(--muted)}
 .tab.active{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
-.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:13px}
+.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius: 6px;background:var(--accent-soft);color:var(--accent);font-size:13px}
 .pane{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
 .empty{margin:auto;text-align:center;color:var(--muted);padding:40px}
 .empty-icon .i{width:52px;height:52px;stroke-width:1.4}
@@ -74,12 +74,12 @@ h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .stage canvas{display:block;margin:0 auto;cursor:crosshair}
 .busy{position:fixed;inset:0;background:rgba(20,24,32,.45);display:grid;place-items:center;z-index:50}
 .busy[hidden]{display:none}
-.busy-box{background:var(--surface);border-radius:12px;padding:22px 28px;min-width:300px;text-align:center}
+.busy-box{background:var(--surface);border-radius: 6px;padding:22px 28px;min-width:300px;text-align:center}
 .spinner{width:34px;height:34px;border:4px solid var(--accent-soft);border-top-color:var(--accent);border-radius:50%;margin:0 auto 10px;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bar{height:6px;background:var(--bg);border-radius:3px;overflow:hidden}
 .bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
-dialog{border:0;border-radius:12px;padding:0;max-width:96vw;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog{border:0;border-radius: 6px;padding:0;max-width:96vw;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(20,24,32,.55)}
 .about h3{margin-top:0}
 /* 安心して使うための説明 */

@@ -1,11 +1,11 @@
 :root {
   --accent-dark: #226b50;
   --accent-soft: color-mix(in srgb, var(--accent) 14%, #fff);
-  --bg: #f4f5f7;
+  --bg: #f2f1ee;
   --bar: #ffffff;
-  --text: #1d2228;
-  --muted: #5f6670;
-  --line: #dcdfe4;
+  --text: #111418;
+  --muted: #5c5f66;
+  --line: #dad7d0;
   --accent: #2b8463;
   --accent-text: #ffffff;
   --select: #3565c9;
@@ -47,7 +47,7 @@ body {
 .btn.icon { font-size: 18px; }
 
 .field { display: flex; align-items: center; gap: 6px; font-size: 14px; }
-.field select { min-height: 36px; font: inherit; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line); }
+.field select { min-height: 36px; font: inherit; padding: 0 6px; border-radius: 4px; border: 1px solid var(--line); }
 
 .count { font-size: 14px; color: var(--muted); min-width: 5em; }
 
@@ -57,7 +57,7 @@ body {
   max-width: 560px;
   margin: 40px auto;
   background: var(--surface);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 24px 28px;
   line-height: 1.7;
   box-shadow: 0 1px 3px rgba(0,0,0,.1);
@@ -83,7 +83,7 @@ body {
   padding: 10px;
   background: var(--surface);
   border: 2px solid transparent;
-  border-radius: 10px;
+  border-radius: 6px;
   box-shadow: 0 1px 3px rgba(0,0,0,.15);
   cursor: pointer;
   user-select: none;
@@ -102,7 +102,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
   margin: -20px 0 0 -20px;
   padding: 6px;
   background: var(--surface);
-  border-radius: 8px;
+  border-radius: 4px;
   box-shadow: 0 6px 20px rgba(0,0,0,.3);
   pointer-events: none;
   z-index: 40;
@@ -246,7 +246,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
   flex: none;
   width: 48px; height: 72px;
   border: none;
-  border-radius: 10px;
+  border-radius: 6px;
   background: rgba(255,255,255,.15);
   color: #fff;
   font-size: 40px;
@@ -291,7 +291,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
   padding: 8px;
   background: var(--bar);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 6px;
   box-shadow: 0 6px 20px rgba(0,0,0,.18);
 }
 .menu-item {
@@ -299,7 +299,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
   width: 100%;
   padding: 9px 10px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 4px;
   background: none;
   color: var(--text);
   font: inherit;
@@ -313,10 +313,10 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
 .range-form { display: flex; gap: 6px; padding: 0 4px 4px; }
 .range-form input {
   flex: 1; min-width: 0; min-height: 36px; padding: 0 8px; font: inherit;
-  border: 1px solid var(--line); border-radius: 8px; background: var(--bar); color: var(--text);
+  border: 1px solid var(--line); border-radius: 4px; background: var(--bar); color: var(--text);
 }
 .dialog-field { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0; font-size: 14px; }
-.dialog-field select { flex: 1; max-width: 240px; min-height: 36px; font: inherit; border-radius: 8px; border: 1px solid var(--line); }
+.dialog-field select { flex: 1; max-width: 240px; min-height: 36px; font: inherit; border-radius: 4px; border: 1px solid var(--line); }
 
 @media (max-width: 600px) {
   .menu { position: fixed; left: 8px; right: 8px; top: auto; width: auto; }
@@ -328,4 +328,4 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
 
 /* Settings inside 「ページの操作」 */
 .menu-field { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 0 10px; font-size: 14px; }
-.menu-field select { min-height: 34px; font: inherit; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.menu-field select { min-height: 34px; font: inherit; padding: 0 6px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }

@@ -1,11 +1,11 @@
 :root {
   --accent-dark: #4146a2;
   --accent-soft: color-mix(in srgb, var(--accent) 14%, #fff);
-  --bg: #f4f5f7;
+  --bg: #f2f1ee;
   --bar: #ffffff;
-  --text: #1d2228;
-  --muted: #5f6670;
-  --line: #dcdfe4;
+  --text: #111418;
+  --muted: #5c5f66;
+  --line: #dad7d0;
   --accent: #5157c0;
   --accent-text: #ffffff;
   --warn: #b45309;
@@ -47,7 +47,7 @@ body {
 .btn.icon { font-size: 18px; }
 
 .field { display: flex; align-items: center; gap: 6px; font-size: 14px; }
-.field select { min-height: 36px; font: inherit; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line); }
+.field select { min-height: 36px; font: inherit; padding: 0 6px; border-radius: 4px; border: 1px solid var(--line); }
 
 .viewer { flex: 1; overflow: auto; padding: 24px 16px 64px; }
 
@@ -55,7 +55,7 @@ body {
   max-width: 560px;
   margin: 40px auto;
   background: var(--surface);
-  border-radius: 12px;
+  border-radius: 6px;
   padding: 24px 28px;
   line-height: 1.7;
   box-shadow: 0 1px 3px rgba(0,0,0,.1);
@@ -89,7 +89,7 @@ body {
   align-items: flex-start;
   padding: 14px;
   background: var(--surface);
-  border-radius: 10px;
+  border-radius: 6px;
   box-shadow: 0 1px 3px rgba(0,0,0,.15);
 }
 
@@ -128,7 +128,7 @@ body {
   field-sizing: content;
   padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
   font: inherit;
   font-size: 15px;
   line-height: 1.7;
@@ -140,7 +140,7 @@ body {
 .empty-note {
   margin: 0;
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: 4px;
   background: #fffbeb;
   color: var(--warn);
   font-size: 14px;
@@ -150,7 +150,7 @@ body {
   min-height: 32px;
   padding: 0 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--surface);
   color: var(--text);
   font: inherit;

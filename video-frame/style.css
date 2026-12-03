@@ -1,11 +1,11 @@
 /* The shared look is in ../shared/css/base.css and ../shared/css/photo-tool.css (the layout the
    photo tools share). This file sets the tool's colors and anything only it has. */
 :root {
-  --bg: #f4f5f7;
+  --bg: #f2f1ee;
   --bar: #ffffff;
-  --text: #1d2228;
-  --muted: #5f6670;
-  --line: #dcdfe4;
+  --text: #111418;
+  --muted: #5c5f66;
+  --line: #dad7d0;
   --accent: #0f766e; /* the tool's color: also in icon.svg, manifest.webmanifest and theme-color */
   --accent-dark: #0b5c55;
   --accent-soft: color-mix(in srgb, var(--accent) 12%, #fff);
@@ -68,7 +68,7 @@
   max-height: calc(100vh - 82px);
   max-height: calc(100dvh - 82px); /* iPad の Safari で下が隠れないように */
   padding: 12px;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--surface);
   box-shadow: 0 1px 3px rgba(0,0,0,.1);
 }

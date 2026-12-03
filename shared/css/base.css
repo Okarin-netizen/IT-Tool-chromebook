@@ -7,8 +7,10 @@
 /* ---------- colors ---------- */
 
 /* Each tool's style.css sets --bg, --bar, --text, --muted, --line and its accent colors. These
-   are for buttons, cards and inputs (--surface), hover and table heads (--soft) and wells (--subtle). */
-:root { --surface: #fff; --soft: #eef0f3; --subtle: #f7f8fa; }
+   are for buttons, cards and inputs (--surface), hover and table heads (--soft) and wells (--subtle).
+   The grays are the top page's warm grays (shared/css/site.css), so a tool looks like part of the
+   same site, and corners are small (4px for buttons and fields, 6px for boxes) like the top page. */
+:root { --surface: #fff; --soft: #eceae5; --subtle: #f7f6f3; }
 
 /* ---------- app bar ---------- */
 
@@ -53,7 +55,7 @@
   background: #1f2329;
   color: #fff;
   padding: 10px 18px;
-  border-radius: 8px;
+  border-radius: 4px;
   font-size: 14px;
   box-shadow: 0 2px 8px rgba(0,0,0,.3);
   z-index: 20;
@@ -75,7 +77,7 @@
 
 .app-dialog {
   border: 0;
-  border-radius: 14px;
+  border-radius: 6px;
   padding: 20px 24px;
   width: 400px;
   max-width: calc(100vw - 24px);
@@ -89,7 +91,7 @@
 .app-dialog .hint { margin: 0 0 12px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
 .app-dialog input[type="password"], .app-dialog input[type="text"] {
   width: 100%; min-height: 40px; padding: 0 12px; font: inherit;
-  border: 1px solid var(--line); border-radius: 8px; background: var(--bar); color: var(--text);
+  border: 1px solid var(--line); border-radius: 4px; background: var(--bar); color: var(--text);
 }
 .app-dialog input:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
 .app-dialog .show { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 14px; color: var(--muted); }
@@ -108,7 +110,7 @@
   background: var(--bar);
   color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 6px;
   box-shadow: 0 6px 20px rgba(0,0,0,.18);
 }
 .next-title { font-size: 12px; color: var(--muted); margin: 2px 8px 6px; }
@@ -120,7 +122,7 @@
   min-height: 40px;
   padding: 0 10px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 4px;
   background: none;
   color: inherit;
   font: inherit;
@@ -135,7 +137,7 @@
 .pick-zone {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
   min-height: 112px; margin: 16px 0; padding: 16px;
-  border: 2px dashed var(--accent); border-radius: 12px;
+  border: 2px dashed var(--accent); border-radius: 6px;
   background: color-mix(in srgb, var(--accent) 7%, transparent);
   color: var(--accent-dark); text-align: center; cursor: pointer;
 }
@@ -167,7 +169,7 @@
   display: flex; align-items: center; gap: 12px;
   width: 440px; max-width: calc(100% - 32px); padding: 12px 14px;
   background: var(--bar); color: var(--text);
-  border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px;
+  border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px;
   box-shadow: 0 4px 16px rgba(0,0,0,.18);
 }
 .saved-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -182,7 +184,7 @@
   position: absolute; top: calc(100% + 6px); left: 0; z-index: 15;
   display: flex; flex-direction: column; align-items: stretch; gap: 6px;
   width: 260px; padding: 12px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
   box-shadow: 0 6px 20px rgba(0,0,0,.18);
 }
 .more-menu .btn { justify-content: flex-start; }
@@ -192,11 +194,16 @@
 .mini-text { display: block; font-size: 10px; line-height: 1; white-space: nowrap; }
 button:has(> .mini-text) { flex-direction: column; gap: 2px; width: auto !important; min-width: 34px; height: 40px !important; padding: 0 4px !important; }
 
-/* Fingers need bigger targets than a mouse (tablet mode). */
+/* Fingers need bigger targets than a mouse (iPad, tablet mode): 44px, as Apple and Google advise.
+   "html" in front wins over the tools' own sizes in their style.css. */
 @media (pointer: coarse) {
-  html .btn { min-height: 44px; }
+  html .btn, html .btn.small { min-height: 44px; }
   html .btn.icon { width: 44px; }
-  html .swatch { width: 38px; height: 38px; }
+  html .tab, html [role="tab"], html .seg button { min-height: 44px; }
+  html select, html input[type="number"], html input[type="text"], html input[type="date"], html input[type="time"] { min-height: 44px; }
+  html input[type="checkbox"], html input[type="radio"] { width: 22px; height: 22px; }
+  html label:has(> input[type="checkbox"]), html label:has(> input[type="radio"]) { min-height: 44px; }
+  html .swatch { width: 40px; height: 40px; }
   html .mini { min-width: 40px; height: 40px; }
 }
 
@@ -207,18 +214,18 @@ button:has(> .mini-text) { flex-direction: column; gap: 2px; width: auto !import
 @media (prefers-color-scheme: dark) {
   html:root {
     color-scheme: dark;
-    --bg: #1d2127;
-    --bar: #2a2f37;
-    --surface: #2a2f37;
-    --soft: #363c46;
-    --subtle: #23272e;
-    --text: #f7f8fa;
-    --muted: #9aa1ab;
-    --line: #3a3f48;
-    --accent-soft: color-mix(in srgb, var(--accent) 30%, #2a2f37);
+    --bg: #16181c;
+    --bar: #1f2227;
+    --surface: #1f2227;
+    --soft: #2a2e35;
+    --subtle: #1b1d21;
+    --text: #f2f1ee;
+    --muted: #a7abb3;
+    --line: #3a3e45;
+    --accent-soft: color-mix(in srgb, var(--accent) 30%, #1f2227);
     --select: #7fa2ec;
-    --card: #2a2f37;
-    --key: #2a2f37;
+    --card: #1f2227;
+    --key: #1f2227;
     --key-fn: #323842;
     --key-op: #383d5e;
     --track: #3a3f48;

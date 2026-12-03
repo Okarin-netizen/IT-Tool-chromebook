@@ -67,6 +67,11 @@ function renderCount() {
   $("count").textContent = n ? `${n}こ` : "";
   $("spin-btn").disabled = state.spinning || !wheelItems().length;
   $("order-btn").disabled = n < 2;
+  // Until something is drawn, the box under the wheel says what to do next.
+  const box = $("wheel-result");
+  if (!state.spinning && !box.classList.contains("done")) {
+    showResult(wheelItems().length ? "「回す」を押してください" : "左の欄に中身を入れてください", "");
+  }
 }
 
 function setItems(text) {
@@ -133,7 +138,7 @@ function wheelColor(i, count) {
 
 function sizeWheelCanvas() {
   const canvas = $("wheel-canvas");
-  const box = canvas.parentElement.getBoundingClientRect();
+  const box = canvas.closest(".wheel-box").getBoundingClientRect();
   const size = Math.max(160, Math.floor(Math.min(box.width, box.height)));
   const ratio = pixelRatio();
   canvas.style.width = canvas.style.height = `${size}px`;
@@ -186,7 +191,15 @@ function drawSlice(ctx, { text, i, count, slice, radius }) {
   ctx.textAlign = onLeft ? "left" : "right";
   ctx.textBaseline = "middle";
   const edge = radius - 14;
-  ctx.fillText(fitText(ctx, text, radius * 0.62), onLeft ? -edge : edge, 0);
+  const label = fitText(ctx, text, radius * 0.62);
+  const x = onLeft ? -edge : edge;
+  ctx.fillText(label, x, 0);
+  // Numbers turn with the wheel, so 6 and 9 (66, 69, 96…) look alike: underline them, as on dice.
+  if (/^[0-9]+$/.test(label) && /[69]/.test(label)) {
+    const w = ctx.measureText(label).width;
+    const from = onLeft ? x : x - w;
+    ctx.fillRect(from, fontSize * 0.58, w, Math.max(2, fontSize * 0.09));
+  }
   ctx.restore();
 }
 
@@ -290,8 +303,8 @@ function resetWheel() {
   save();
   renderHistory();
   drawWheel();
+  showResult("", "");
   renderCount();
-  showResult("「回す」を押してください", "");
 }
 
 /* ---------- sound (only with 音を出す) ---------- */
@@ -638,7 +651,7 @@ $("order-btn").addEventListener("click", decideOrder);
 $("order-copy").addEventListener("click", copyOrder);
 $("fullscreen-btn").addEventListener("click", toggleFullscreen);
 document.addEventListener("keydown", onKey);
-new ResizeObserver(() => drawWheel()).observe($("wheel-canvas").parentElement);
+new ResizeObserver(() => drawWheel()).observe($("wheel-canvas").closest(".wheel-box"));
 
 $("items").value = store.items;
 $("goals").value = store.goals;

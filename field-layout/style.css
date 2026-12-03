@@ -2,9 +2,9 @@
 :root {
   --bg: #f2f1ee;
   --bar: #ffffff;
-  --text: #1d2228;
-  --muted: #5f6670;
-  --line: #dcdfe4;
+  --text: #111418;
+  --muted: #5c5f66;
+  --line: #dad7d0;
   --accent: #3d7d2b; /* the tool's color: also in icon.svg, manifest.webmanifest and theme-color */
   --accent-dark: #2f6221;
   --accent-soft: color-mix(in srgb, var(--accent) 14%, #fff);

@@ -42,7 +42,7 @@
   <div class="layout">
     <aside class="items-panel" aria-label="くじの中身">
       <label for="items" class="panel-label"><span id="items-label">くじの中身（1行に1つ）</span><span id="count" class="count"></span></label>
-      <textarea id="items" spellcheck="false" placeholder="給食当番&#10;そうじ当番&#10;黒板係&#10;…&#10;&#10;名前・係・番号・食べたいものなど、何でも入れられます"></textarea>
+      <textarea id="items" spellcheck="false" placeholder="例）&#10;給食当番&#10;そうじ当番&#10;黒板係&#10;&#10;名前・係・番号・食べたいものなど、1行に1つずつ何でも入れられます"></textarea>
       <div class="quick">
         <p class="quick-title">かんたんに入れる</p>
         <div class="quick-row">
@@ -61,12 +61,14 @@
     <main id="wheel" class="view">
       <div class="wheel-area">
         <div class="wheel-box">
-          <canvas id="wheel-canvas" aria-label="ルーレット" role="img"></canvas>
-          <div class="wheel-pointer" aria-hidden="true"></div>
+          <div class="wheel-disc">
+            <canvas id="wheel-canvas" aria-label="ルーレット" role="img"></canvas>
+            <div class="wheel-pointer" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
       <div class="wheel-side">
-        <div id="wheel-result" class="result" aria-live="polite">左の欄に中身を入れて「回す」</div>
+        <div id="wheel-result" class="result" aria-live="polite">左の欄に中身を入れてください</div>
         <button id="spin-btn" class="btn primary big" title="ルーレットを回す（スペースキー）"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>回す</button>
         <div class="options">
           <label class="check"><input id="remove-picked" type="checkbox"> 当たったものは外す</label>
