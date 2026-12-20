@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PDF文字入れ</title>
+  <title>PDFに文字を打つ</title>
   <meta name="description" content="PDFに文字を書き込んで保存できるブラウザだけで動くツール">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -27,7 +27,7 @@
   <header class="toolbar">
     <div class="group">
       <a class="btn back" href="../" title="ツール一覧に戻る" aria-label="ツール一覧に戻る"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></a>
-      <span class="app-title">PDF文字入れ</span>
+      <span class="app-title">PDFに文字を打つ</span>
       <label class="btn primary" for="file-input"><svg class="i" aria-hidden="true"><use href="#i-open"/></svg>PDFを開く</label>
       <input id="file-input" type="file" accept="application/pdf,.pdf" hidden>
     </div>
@@ -35,7 +35,7 @@
     <div class="group">
       <button id="image-btn" class="btn" disabled title="写真や画像をPDFに貼る"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg>写真を追加</button>
       <input id="image-input" type="file" accept="image/*" multiple hidden>
-      <button id="white-btn" class="btn tool" disabled aria-pressed="false" title="間違えた所などを白い四角で隠す（秘密の情報には「手書き・署名」の墨消しを使う）"><svg class="i" aria-hidden="true"><use href="#i-white"/></svg>白で消す</button>
+      <button id="white-btn" class="btn tool" disabled aria-pressed="false" title="間違えた所などを白い四角で隠す（秘密の情報には「PDFに手書き・ハンコ」の墨消しを使う）"><svg class="i" aria-hidden="true"><use href="#i-white"/></svg>白で消す</button>
     </div>
 
     <div class="group" role="group" aria-label="文字の設定">
@@ -76,7 +76,7 @@
 
   <main id="viewer" class="viewer">
     <section id="welcome" class="welcome">
-      <h1>PDF文字入れ</h1>
+      <h1>PDFに文字を打つ</h1>
       <p>PDFに文字を書き込んで、新しいPDFとして保存できます。</p>
       <ol>
         <li>「PDFを開く」を押すか、PDFをここにドラッグします。</li>

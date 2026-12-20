@@ -4,8 +4,8 @@
 // PDF tools are listed in the order the handoff menu shows them: the usual next step first.
 export const TOOLS = [
   { id: "pdf-pages", name: "PDF結合・分割・回転", takes: ["pdf"] },
-  { id: "pdf-text", name: "PDF文字入れ", takes: ["pdf"] },
-  { id: "pdf-sign", name: "PDFに手書き・署名", takes: ["pdf"] },
+  { id: "pdf-text", name: "PDFに文字を打つ", takes: ["pdf"] },
+  { id: "pdf-sign", name: "PDFに手書き・ハンコ", takes: ["pdf"] },
   { id: "pdf-stamp", name: "ページ番号・透かし入れ", takes: ["pdf"] },
   { id: "pdf-booklet", name: "冊子印刷", takes: ["pdf"] },
   { id: "pdf-compress", name: "PDF圧縮", takes: ["pdf"] },
@@ -24,8 +24,7 @@ export const TOOLS = [
   { id: "poster-print", name: "大きく分けて印刷", takes: ["image"] },
   { id: "gif-maker", name: "写真をつなげてGIF", takes: ["image"] },
   { id: "video-frame", name: "動画から写真" },
-  { id: "class-picker", name: "名前ルーレット・班分け" },
-  { id: "lottery", name: "くじ引き" },
+  { id: "lottery", name: "くじ引き・班分け" },
   { id: "class-screen", name: "授業の画面" },
   { id: "qr-maker", name: "QRコード作成" },
   { id: "typing", name: "タイピング練習" },

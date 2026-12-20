@@ -1,5 +1,7 @@
-// くじ引き: one list of things (names, jobs, numbers…) drawn four ways — a spinning wheel,
-// あみだくじ, face-down cards, and a random order.
+// くじ引き・班分け: one list of things (names, jobs, numbers…) drawn four ways — a spinning
+// wheel, あみだくじ, face-down cards, and a random order — and, for a class list, split into
+// groups (班分け) or seated in a classroom (席替え, see classroom.js). Several lists can be kept
+// (one per class, say) and switched with the select above the list.
 import { showStatus } from "../shared/js/status.js";
 import { loadJson, saveJson } from "../shared/js/storage.js";
 import { registerOffline } from "../shared/js/offline.js";
@@ -8,13 +10,22 @@ import { copyText } from "../shared/js/clipboard.js";
 import { toggleFullscreen } from "../shared/js/fullscreen.js";
 import { pixelRatio } from "../shared/js/canvas.js";
 import { AMIDA_ROWS, makeLadder, canAddRung, tracePath, bottomLabels } from "./amida.js";
+import { setUpClassroom, loadSeats } from "./classroom.js";
 import "../shared/js/guide.js";
 
 // Never change a key (or the shape of what is saved) once the tool is in use: users would lose
 // their lists. Add a new key instead.
 // { items, goals (the text as typed), mode, removePicked, sound, picked: [things already drawn] }
+// items and picked are those of the list that is showing (a copy of LISTS_KEY's).
 const STORE_KEY = "lottery-v1";
-const MODES = ["wheel", "amida", "cards", "order"];
+// { lists: [list], current, seatView }, where a list is { title, items (the text as typed),
+//   picked, front, apart (班分け・席替えの条件, the text as typed), seats (see classroom.js) }.
+const LISTS_KEY = "lottery-lists-v1";
+// The class lists of 名前ルーレット・班分け, which became part of this tool in 2026-12. Read once,
+// the first time this tool opens without LISTS_KEY; never written.
+const OLD_CLASS_KEY = "class-picker-v1";
+const MODES = ["wheel", "amida", "cards", "order", "groups", "seats"];
+const CLASS_MODES = ["groups", "seats"]; // the screens that use the conditions under the list
 const SPIN_MS = 4500; // one spin of the wheel
 const SPIN_MS_REDUCED = 600; // the same, when the device asks for less motion
 const SPIN_TURNS = 5; // whole turns before slowing down
@@ -44,7 +55,42 @@ function loadStore() {
   };
 }
 
+const newList = (title, from = {}) => ({
+  title: String(from.title ?? title),
+  items: String(from.items ?? ""),
+  picked: Array.isArray(from.picked) ? from.picked.map(String) : [],
+  front: String(from.front ?? ""),
+  apart: String(from.apart ?? ""),
+  seats: loadSeats(from.seats),
+});
+
+// The saved lists. The first time, they are made from this tool's own list and the class lists
+// of 名前ルーレット・班分け; `moved` then says how many class lists were brought over.
+function loadLists(store) {
+  const saved = loadJson(LISTS_KEY, null);
+  if (saved && Array.isArray(saved.lists) && saved.lists.length) {
+    const lists = saved.lists.map((l, i) => newList(`リスト${i + 1}`, l));
+    const current = Math.min(Math.max(0, saved.current | 0), lists.length - 1);
+    return { lists, current, seatView: saved.seatView === "teacher" ? "teacher" : "students", moved: 0 };
+  }
+  const old = loadJson(OLD_CLASS_KEY, null) ?? {};
+  const classes = (Array.isArray(old.lists) ? old.lists : [])
+    .map((l) => newList("クラス", { ...l, items: l.names, picked: old.noRepeat === false ? [] : l.picked }));
+  const lists = [...classes];
+  // This tool's own list comes first, unless it is empty and there are class lists to show.
+  if (store.items.trim() || !classes.length) lists.unshift(newList(classes.length ? "くじ" : "リスト1", store));
+  // Coming from an old link to 名前ルーレット・班分け (class-picker/ sends people to #groups):
+  // show the first class list.
+  const fromClassPicker = classes.length && location.hash === "#groups";
+  const current = fromClassPicker ? lists.length - classes.length : 0;
+  return { lists, current, seatView: old.seatView === "teacher" ? "teacher" : "students", moved: classes.length };
+}
+
 const store = loadStore();
+const shelf = loadLists(store);
+const list = () => shelf.lists[shelf.current];
+store.items = list().items;
+store.picked = list().picked;
 const state = {
   spinning: false,
   angle: 0, // the wheel's turn, in radians
@@ -53,7 +99,11 @@ const state = {
   cards: { deck: [], opened: new Set() },
   order: [],
 };
-const save = () => saveJson(STORE_KEY, store);
+function save() {
+  Object.assign(list(), { items: store.items, picked: store.picked });
+  saveJson(STORE_KEY, store);
+  saveJson(LISTS_KEY, { lists: shelf.lists, current: shelf.current, seatView: shelf.seatView });
+}
 
 // One thing per line; spaces around are dropped, empty lines ignored.
 const lines = (text) => text.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
@@ -64,7 +114,7 @@ const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").match
 
 function renderCount() {
   const n = items().length;
-  $("count").textContent = n ? `${n}こ` : "";
+  $("count").textContent = n ? `${n}${CLASS_MODES.includes(store.mode) ? "人" : "こ"}` : "";
   $("spin-btn").disabled = state.spinning || !wheelItems().length;
   $("order-btn").disabled = n < 2;
   // Until something is drawn, the box under the wheel says what to do next.
@@ -87,6 +137,7 @@ function setItems(text) {
   newDeck();
   state.order = [];
   renderOrder();
+  classroom.onNamesChanged();
 }
 
 function fillList(list) {
@@ -113,6 +164,55 @@ function fillWins() {
     return;
   }
   fillList([...new Array(wins).fill("当たり"), ...new Array(losses).fill("はずれ")]);
+}
+
+/* ---------- the lists (one per class, say) ---------- */
+
+const classroom = setUpClassroom({ list, names: items, settings: shelf, save });
+
+function renderLists() {
+  $("list-select").replaceChildren(...shelf.lists.map((l, i) => new Option(l.title, i, false, i === shelf.current)));
+  $("list-delete").disabled = shelf.lists.length < 2;
+}
+
+// Shows another list: everything drawn so far belongs to the list it was drawn from.
+function openList(i) {
+  save();
+  shelf.current = i;
+  store.items = list().items;
+  store.picked = list().picked;
+  $("items").value = store.items;
+  renderLists();
+  classroom.onListChanged();
+  showResult("", "");
+  setItems(store.items);
+  if (store.picked.length) showResult(store.picked.at(-1), "done");
+}
+
+function addList() {
+  const title = prompt("新しいリストの名前（例: 2年1組、係）", `リスト${shelf.lists.length + 1}`)?.trim();
+  if (!title) return;
+  shelf.lists.push(newList(title));
+  openList(shelf.lists.length - 1);
+  $("items").focus();
+}
+
+function renameList() {
+  const title = prompt("リストの名前", list().title)?.trim();
+  if (!title) return;
+  list().title = title;
+  save();
+  renderLists();
+  classroom.onListChanged();
+}
+
+function deleteList() {
+  if (shelf.lists.length < 2 || !confirm(`「${list().title}」のリストを消しますか？`)) return;
+  shelf.lists.splice(shelf.current, 1);
+  shelf.current = Math.max(0, shelf.current - 1);
+  store.items = list().items;
+  store.picked = list().picked;
+  openList(shelf.current);
 }
 
 /* ---------- ルーレット ---------- */
@@ -599,13 +699,18 @@ function showMode(mode) {
   save();
   for (const tab of document.querySelectorAll(".tab")) tab.setAttribute("aria-selected", String(tab.dataset.mode === mode));
   for (const name of MODES) $(name).hidden = name !== mode;
-  $("items-label").textContent = mode === "amida" ? "くじを引く人（1行に1人）" : "くじの中身（1行に1つ）";
+  const forClass = CLASS_MODES.includes(mode);
+  $("items-label").textContent =
+    mode === "amida" ? "くじを引く人（1行に1人）" : forClass ? "名前（1行に1人）" : "くじの中身（1行に1つ）";
+  $("quick").hidden = forClass;
+  $("conditions").hidden = !forClass;
+  renderCount();
   if (mode === "wheel") drawWheel();
   if (mode === "amida") drawLadder();
 }
 
 // Space runs the main button of the screen that is showing.
-const SPACE_ACTIONS = { wheel: spin, amida: traceNext, order: decideOrder };
+const SPACE_ACTIONS = { wheel: spin, amida: traceNext, order: decideOrder, groups: () => classroom.makeGroups() };
 
 function onKey(e) {
   const typing = e.target.closest("input, textarea, select, button, summary, a");
@@ -621,6 +726,10 @@ function onKey(e) {
 /* ---------- start ---------- */
 
 for (const tab of document.querySelectorAll(".tab")) tab.addEventListener("click", () => showMode(tab.dataset.mode));
+$("list-select").addEventListener("change", () => openList(Number($("list-select").value)));
+$("list-add").addEventListener("click", addList);
+$("list-rename").addEventListener("click", renameList);
+$("list-delete").addEventListener("click", deleteList);
 $("items").addEventListener("input", () => setItems($("items").value));
 $("fill-numbers").addEventListener("click", fillNumbers);
 $("fill-wins").addEventListener("click", fillWins);
@@ -657,12 +766,22 @@ $("items").value = store.items;
 $("goals").value = store.goals;
 $("remove-picked").checked = store.removePicked;
 $("sound").checked = store.sound;
+renderLists();
+classroom.onListChanged();
 setItems(store.items);
-showMode(store.mode);
+// A link can open one screen: lottery/#groups, #seats, #amida…
+const linked = location.hash.slice(1);
+showMode(MODES.includes(linked) ? linked : store.mode);
 if (store.picked.length) showResult(store.picked.at(-1), "done");
+if (shelf.moved) {
+  save();
+  showStatus(`名前ルーレット・班分けの名簿（${shelf.moved}こ）を引きつぎました。左の上で切りかえられます`, { ms: 8000 });
+}
 
 // Keeps this tool working without a network once it has been opened.
-registerOffline(["./", "index.html", "style.css", "app.js", "amida.js", "icon.svg", "manifest.webmanifest"]);
+registerOffline(["./", "index.html", "style.css", "app.js", "amida.js", "classroom.js", "seats.js", "icon.svg", "manifest.webmanifest"]);
 
 // Hook for automated tests.
-window.__lottery = { store, state, items, wheelItems, spin, traceOne, traceAll, newLadder, newDeck, openCard, decideOrder };
+window.__lottery = {
+  store, shelf, state, items, wheelItems, spin, traceOne, traceAll, newLadder, newDeck, openCard, decideOrder, openList, classroom,
+};

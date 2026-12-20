@@ -1,6 +1,6 @@
 {
-  "name": "PDF文字入れ",
-  "short_name": "PDF文字入れ",
+  "name": "PDFに文字を打つ",
+  "short_name": "PDFに文字を打つ",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f1f3f6",

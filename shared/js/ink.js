@@ -1,5 +1,5 @@
 // Writing on PDF pages: pen and highlighter strokes, stamps, picking, moving and resizing.
-// Shared by PDFに手書き・署名 (pdf-sign) and PDF一括採点 (pdf-grade).
+// Shared by PDFに手書き・ハンコ (pdf-sign) and PDF一括採点 (pdf-grade).
 //
 // Items are in page points with a top-left origin, as the page is shown (rotation applied):
 //   stroke: { type, page, tool: "pen"|"marker", color, width, points: [[x, y], …] }

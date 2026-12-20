@@ -1,5 +1,5 @@
 {
-  "name": "PDFに手書き・署名",
+  "name": "PDFに手書き・ハンコ",
   "short_name": "PDF署名",
   "start_url": "./",
   "display": "standalone",

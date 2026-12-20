@@ -149,7 +149,7 @@ async function openFile(file) {
     state.bytes = bytes;
     state.pdf = pdf;
     state.fileName = file.name || "document.pdf";
-    document.title = `${state.fileName} - PDFに手書き・署名`;
+    document.title = `${state.fileName} - PDFに手書き・ハンコ`;
 
     for (let num = 1; num <= pdf.numPages; num++) {
       const page = await pdf.getPage(num);

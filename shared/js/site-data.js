@@ -1,11 +1,13 @@
 // What this site keeps in the browser, and a way to erase all of it (このサイトについて).
-// Every key starts with a tool's folder name ("class-picker-v1", "pdf-image.format",
+// Every key starts with a tool's folder name ("lottery-lists-v1", "pdf-image.format",
 // "pdf-grade:session") or "portal-". GitHub Pages serves other sites from the same origin, so
 // only these keys are removed, never the whole localStorage.
 import { TOOLS } from "./tools.js";
 import { kvCount, kvClear } from "./kv.js"; // PDF一括採点's work in progress, 次のツールで開く
 
-const OWNERS = [...TOOLS.map((t) => t.id), "portal"];
+// Tools that were folded into another one still own the keys they left behind.
+const RETIRED = ["class-picker"]; // 名前ルーレット・班分け, now in くじ引き・班分け (lottery)
+const OWNERS = [...TOOLS.map((t) => t.id), ...RETIRED, "portal"];
 
 export function isSiteKey(key) {
   return OWNERS.some((id) => {
