@@ -943,41 +943,6 @@ const TOOLS = {
     },
   },
 
-  "class-picker": {
-    async run(t) {
-      await t.page.fill("#names", ["青木", "井上", "上田", "江藤", "大野", "加藤", "木村"].join("\n"));
-      await t.until(() => document.querySelector("#count").textContent === "7人");
-      // With "一度当たった人は外す", seven spins pick everyone once.
-      for (let i = 0; i < 7; i++) {
-        if (i === 1) await t.page.emulateMedia({ reducedMotion: "reduce" }); // only the first one flicks through names
-        await t.page.click("#spin-btn");
-        await t.page.waitForFunction((n) => __classPicker.store.lists[0].picked.length === n && !__classPicker.state.spinning, i + 1, { timeout: 10000 });
-      }
-      const picked = await t.page.evaluate(() => __classPicker.store.lists[0].picked.slice().sort().join());
-      t.expect(picked === "上田,井上,加藤,大野,木村,江藤,青木", `全員が1回ずつ選ばれていない: ${picked}`);
-      await t.shot("pick");
-      await t.page.click(".tab[data-mode='groups']");
-      await t.page.fill("#group-n", "3");
-      await t.page.click("#group-btn");
-      const sizes = await t.page.$$eval(".group-card ul", (uls) => uls.map((u) => u.children.length).join());
-      t.expect(sizes === "3,2,2", `班の人数が違う: ${sizes}`);
-      await t.shot("groups");
-      await seatChange(t);
-      // The roster is kept for the next lesson, and so are the seats.
-      await t.page.reload();
-      t.expect((await t.page.inputValue("#names")).split("\n").length === 7, "名簿が保存されていない");
-      t.expect(await t.page.evaluate(() => __classPicker.store.lists[0].seats.plan.filter(Boolean).length) === 7, "席が保存されていない");
-      // A roster saved before 席替え existed opens with the default classroom.
-      await t.page.evaluate(() => localStorage.setItem("class-picker-v1", JSON.stringify({ lists: [{ title: "1組", names: "青木\n井上", picked: [] }], current: 0, noRepeat: true })));
-      await t.page.reload();
-      const old = await t.page.evaluate(() => ({ names: __classPicker.names().length, seats: __classPicker.store.lists[0].seats }));
-      t.expect(old.names === 2 && old.seats.cols === 6 && old.seats.rows === 6 && !old.seats.plan.length, `前の版の名簿が開けない: ${JSON.stringify(old)}`);
-    },
-    async offline(t) {
-      await t.page.locator("#spin-btn").waitFor();
-    },
-  },
-
   lottery: {
     async run(t) {
       await t.page.fill("#items", ["青木", "井上", "上田", "江藤", "大野"].join("\n"));
@@ -1020,9 +985,11 @@ const TOOLS = {
       await t.page.reload();
       t.expect((await t.page.inputValue("#items")).split("\n").length === 5, "中身が保存されていない");
       t.expect(await t.page.evaluate(() => __lottery.store.mode) === "order", "選んだくじが保存されていない");
+      await classLists(t);
     },
     async offline(t) {
-      await t.page.locator("#order-btn").waitFor();
+      await t.page.locator("#items").waitFor();
+      await t.until(() => window.__lottery?.classroom);
     },
   },
 
@@ -1950,6 +1917,45 @@ const TOOLS = {
 
 // 席替え with conditions: the conditions hold every time, seats can be swapped and taken out of
 // use, and the chart turns around for the teacher's desk. 班分け keeps the pair apart too.
+// くじ引き・班分け with class lists: 班分け, 席替え (seatChange), a second list kept apart from the
+// first, and the class lists of the former 名前ルーレット・班分け brought over through its old URL.
+async function classLists(t) {
+  const people = ["青木", "井上", "上田", "江藤", "大野", "加藤", "木村"];
+  await t.page.fill("#items", people.join("\n"));
+  await t.page.click(".tab[data-mode='groups']");
+  await t.until(() => document.querySelector("#count").textContent === "7人");
+  t.expect(await t.page.isHidden("#quick") && await t.page.isVisible("#conditions"), "班分けで、かんたんに入れるが隠れず条件が出ない");
+  await t.page.fill("#group-n", "3");
+  await t.page.click("#group-btn");
+  const sizes = await t.page.$$eval(".group-card ul", (uls) => uls.map((u) => u.children.length).join());
+  t.expect(sizes === "3,2,2", `班の人数が違う: ${sizes}`);
+  await t.shot("groups");
+  await seatChange(t);
+  // A second list has its own names; the first one keeps its names and seats.
+  t.page.once("dialog", (d) => d.accept("2組"));
+  await t.page.click("#list-add");
+  await t.until(() => __lottery.shelf.lists.length === 2 && document.querySelector("#items").value === "");
+  await t.page.fill("#items", "佐藤\n鈴木");
+  await t.page.selectOption("#list-select", "0");
+  t.expect((await t.page.inputValue("#items")).split("\n").length === 7, "前のリストに戻ると名前が消えている");
+  await t.page.reload();
+  const kept = await t.page.evaluate(() => ({ titles: __lottery.shelf.lists.map((l) => l.title).join(), seated: __lottery.shelf.lists[0].seats.plan.filter(Boolean).length, second: __lottery.shelf.lists[1].items }));
+  t.expect(kept.titles === "リスト1,2組" && kept.seated === 7 && kept.second === "佐藤\n鈴木", `リストや席が保存されていない: ${JSON.stringify(kept)}`);
+  // 名前ルーレット・班分け's saved class lists (even from before 席替え existed) come over the first
+  // time, and its old URL opens 班分け with the first class list.
+  await t.page.evaluate(() => {
+    localStorage.removeItem("lottery-lists-v1");
+    localStorage.setItem("lottery-v1", JSON.stringify({ items: "", mode: "wheel" }));
+    localStorage.setItem("class-picker-v1", JSON.stringify({ lists: [{ title: "1組", names: "青木\n井上", picked: ["青木"] }, { title: "2組", names: "佐藤", picked: [] }], current: 0, noRepeat: true }));
+  });
+  await t.page.goto(new URL("../class-picker/", t.page.url()).href);
+  await t.until(() => location.pathname.endsWith("/lottery/") && window.__lottery);
+  const moved = await t.page.evaluate(() => ({ titles: __lottery.shelf.lists.map((l) => l.title).join(), current: __lottery.shelf.current, mode: __lottery.store.mode, items: __lottery.items().join(), picked: __lottery.store.picked.join(), seats: __lottery.shelf.lists[0].seats }));
+  t.expect(moved.titles === "1組,2組" && moved.current === 0 && moved.mode === "groups" && moved.items === "青木,井上" && moved.picked === "青木", `前の名簿を引きつげない: ${JSON.stringify(moved)}`);
+  t.expect(moved.seats.cols === 6 && moved.seats.rows === 6 && !moved.seats.plan.length, "前の名簿の教室が初めの形にならない");
+  t.expect(await t.page.evaluate(() => !!localStorage.getItem("lottery-lists-v1")), "引きついだリストが保存されていない");
+}
+
 async function seatChange(t) {
   await t.page.click("#conditions summary");
   await t.page.fill("#front-names", "青木\n大野");
@@ -1965,10 +1971,11 @@ async function seatChange(t) {
   await t.page.click(".seat[data-seat='7']");
   await t.page.click("#seat-unused");
   await t.page.click("#seat-btn");
-  const plan = await t.page.evaluate(() => __classPicker.store.lists[0].seats.plan);
+  const plan = await t.page.evaluate(() => __lottery.shelf.lists[__lottery.shelf.current].seats.plan);
   t.expect(plan.filter(Boolean).length === 7 && !plan[7], `7人が使える席に座っていない: ${plan}`);
-  const checks = await t.page.evaluate(() => {
-    const { arrangeSeats, splitGroups, seatProblems, names } = __classPicker;
+  const checks = await t.page.evaluate(async () => {
+    const { arrangeSeats, splitGroups, seatProblems } = await import("./seats.js");
+    const names = __lottery.items;
     const options = { cols: 4, rows: 2, frontRows: 1, unused: [7], front: ["青木", "大野"], apart: [["井上", "上田"], ["加藤", "木村"]] };
     let seatFails = 0;
     let groupFails = 0;
@@ -1991,7 +1998,7 @@ async function seatChange(t) {
   const [a, b] = [plan[0], plan[5]];
   await t.page.click(".seat[data-seat='0']");
   await t.page.click(".seat[data-seat='5']");
-  const swapped = await t.page.evaluate(() => __classPicker.store.lists[0].seats.plan);
+  const swapped = await t.page.evaluate(() => __lottery.shelf.lists[__lottery.shelf.current].seats.plan);
   t.expect(swapped[0] === b && swapped[5] === a, "席を入れかえられない");
   await t.page.selectOption("#seat-view", "teacher");
   const first = await t.page.$eval("#seat-grid .seat", (el) => el.dataset.seat);
