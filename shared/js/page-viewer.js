@@ -1,4 +1,4 @@
-// The scrolling, zoomable column of PDF pages in PDF文字入れ, PDFに手書き・署名 and PDF一括採点.
+// The scrolling, zoomable column of PDF pages in PDFに文字を打つ, PDFに手書き・ハンコ and PDF一括採点.
 // Pages are drawn by pdf.js when they come near the screen and freed when they are far away.
 //
 // The tool keeps state.scale and gives page views { num, viewport (scale 1), el, canvas, rendered, task }.
@@ -6,7 +6,7 @@
 //   views()            every page view, in order
 //   pdfOf(view)        the pdf.js document the view's page belongs to
 //   onRender(view)     optional: just before the page is drawn (sign and grade size their ink here)
-//   onRendered(view, page)  optional: after the page is drawn (PDF文字入れ adds form fields here)
+//   onRendered(view, page)  optional: after the page is drawn (PDFに文字を打つ adds form fields here)
 //   annotationMode()   optional: pdf.js AnnotationMode for drawing (forms are left out of the
 //                      picture when they are shown as real input boxes instead)
 //   onRelease(view)    optional: when the page's pictures are freed

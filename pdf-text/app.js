@@ -99,7 +99,7 @@ async function openFile(file) {
     state.pdf = pdf;
     state.hasForm = !!(await pdf.getFieldObjects().catch(() => null));
     state.fileName = file.name || "document.pdf";
-    document.title = `${state.fileName} - PDF文字入れ`;
+    document.title = `${state.fileName} - PDFに文字を打つ`;
 
     for (let num = 1; num <= pdf.numPages; num++) {
       const page = await pdf.getPage(num);
@@ -638,7 +638,7 @@ function enableResize(item, handle, { free = false } = {}) {
 
 // A white box only covers what is under it: the text stays in the PDF and can still be copied
 // out. That is fine for a mistake or a blank to fill in again, not for a secret, so the tool says
-// to use 墨消し in 手書き・署名, which turns the page into a picture.
+// to use 墨消し in PDFに手書き・ハンコ, which turns the page into a picture.
 function setWhiteMode(on) {
   state.whiteMode = on;
   els.whiteBtn.classList.toggle("selected", on);
@@ -646,7 +646,7 @@ function setWhiteMode(on) {
   els.pages.classList.toggle("white-mode", on);
   if (on) {
     showStatus("消したい所をドラッグで囲んでください。白い四角は上に重ねるだけで、下の文字はPDFに残ります。" +
-      "名前などの秘密の情報は「手書き・署名」の墨消しを使ってください", { ms: 8000 });
+      "名前などの秘密の情報は「PDFに手書き・ハンコ」の墨消しを使ってください", { ms: 8000 });
   } else hideStatus();
 }
 

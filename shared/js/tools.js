@@ -4,8 +4,8 @@
 // PDF tools are listed in the order the handoff menu shows them: the usual next step first.
 export const TOOLS = [
   { id: "pdf-pages", name: "PDF結合・分割・回転", takes: ["pdf"] },
-  { id: "pdf-text", name: "PDF文字入れ", takes: ["pdf"] },
-  { id: "pdf-sign", name: "PDFに手書き・署名", takes: ["pdf"] },
+  { id: "pdf-text", name: "PDFに文字を打つ", takes: ["pdf"] },
+  { id: "pdf-sign", name: "PDFに手書き・ハンコ", takes: ["pdf"] },
   { id: "pdf-stamp", name: "ページ番号・透かし入れ", takes: ["pdf"] },
   { id: "pdf-booklet", name: "冊子印刷", takes: ["pdf"] },
   { id: "pdf-compress", name: "PDF圧縮", takes: ["pdf"] },

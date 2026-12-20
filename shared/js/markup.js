@@ -1,4 +1,4 @@
-// The parts PDFに手書き・署名 (pdf-sign) and PDF一括採点 (pdf-grade) build alike on top of
+// The parts PDFに手書き・ハンコ (pdf-sign) and PDF一括採点 (pdf-grade) build alike on top of
 // ink.js: their list of stamps and the toolbar buttons for the tools, colors and undo.
 // (The menus that drop down from the toolbar are in menus.js.)
 

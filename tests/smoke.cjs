@@ -2682,7 +2682,7 @@ async function testPortal(browser, server) {
     // A star puts a tool in "お気に入り"; tools opened lately show in "最近使ったもの".
     await page.hover("section:not(.quick) a[href='pdf-text/']");
     await page.click("section:not(.quick) a[href='pdf-text/'] ~ .star");
-    t.expect(await page.$$eval("#quick-fav li .name", (els) => els.map((e) => e.textContent).join()) === "PDF文字入れ", "お気に入りに入らない");
+    t.expect(await page.$$eval("#quick-fav li .name", (els) => els.map((e) => e.textContent).join()) === "PDFに文字を打つ", "お気に入りに入らない");
     await page.goto(`${server.url}calc/`);
     await page.goto(`${server.url}timer/`);
     await page.goto(server.url);
@@ -2710,7 +2710,7 @@ async function testPortal(browser, server) {
     await page.fill("#q", "PDF文字");
     t.expect(await page.isHidden("#quick-fav"), "さがしている間もお気に入りが出ている");
     // ひらがなでもさがせる; nothing found offers the よくあるやりたいこと shortcuts.
-    for (const [word, tool] of [["はんこ", "PDFに手書き・署名"], ["さいてん", "PDF一括採点"], ["たいまー", "タイマー・ポモドーロ"]]) {
+    for (const [word, tool] of [["はんこ", "PDFに手書き・ハンコ"], ["さいてん", "PDF一括採点"], ["たいまー", "タイマー・ポモドーロ"]]) {
       await page.fill("#q", word);
       const found = await page.$$eval("section.group li:not([hidden]) .name", (els) => els.map((e) => e.textContent));
       t.expect(found.includes(tool), `「${word}」で${tool}が見つからない: ${found}`);
