@@ -7,8 +7,9 @@ import { loadPdfLib } from "../shared/js/pdf-lib.js";
 import { loadScript } from "../shared/js/load-script.js";
 import { pixelRatio, canvasToBlob } from "../shared/js/canvas.js";
 import { copyText } from "../shared/js/clipboard.js";
-import { isImage, readableImage } from "../shared/js/heic.js";
+import { isImage } from "../shared/js/heic.js";
 import { addNextTool } from "../shared/js/handoff.js";
+import { loadPhoto, makeCanvas, fitWithin } from "../shared/js/photo.js";
 import "../shared/js/guide.js";
 import { LIB, OFFLINE, vendorUrl } from "../shared/js/vendor.js";
 
@@ -274,11 +275,9 @@ async function photosToPdf(photos) {
   const { PDFDocument } = await loadPdfLib();
   const doc = await PDFDocument.create();
   for (const photo of photos) {
-    const bitmap = await createImageBitmap(await readableImage(photo), { imageOrientation: "from-image" });
-    const k = Math.min(1, PHOTO_PX / Math.max(bitmap.width, bitmap.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(bitmap.width * k));
-    canvas.height = Math.max(1, Math.round(bitmap.height * k));
+    const bitmap = await loadPhoto(photo);
+    const size = fitWithin(bitmap.width, bitmap.height, PHOTO_PX);
+    const canvas = makeCanvas(size.width, size.height);
     const ctx = canvas.getContext("2d");
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);

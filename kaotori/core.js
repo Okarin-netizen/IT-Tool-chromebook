@@ -182,6 +182,11 @@
     }
     return Math.sqrt(s);
   }
+  /* 2つのまとまりに同じ写真の顔があるか（あれば同じ人ではない）。 */
+  function sharePhoto(a, b) {
+    for (const p of b) if (a.has(p)) return true;
+    return false;
+  }
   /* 平均連結法。同じ写真の顔どうしは同じ人にしない。
    * target（人数）を指定すると、maxThr までの範囲でその人数に近づくまでまとめる。 */
   function cluster(faces, thr, target = 0, maxThr = 0.58) {
@@ -206,14 +211,7 @@
         if (!alive[i]) continue;
         const Di = D[i];
         for (let j = i + 1; j < n; j++) {
-          if (!alive[j] || Di[j] >= best) continue;
-          let clash = false;
-          for (const p of photos[j])
-            if (photos[i].has(p)) {
-              clash = true;
-              break;
-            }
-          if (clash) continue;
+          if (!alive[j] || Di[j] >= best || sharePhoto(photos[i], photos[j])) continue;
           best = Di[j];
           bi = i;
           bj = j;

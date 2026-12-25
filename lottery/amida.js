@@ -8,7 +8,7 @@ const MIN_RUNGS_PER_GAP = 2;
 
 // rungs[row][gap] is true when a rung joins line `gap` and line `gap + 1` at that height.
 // Two rungs never touch: a rung's neighbours on the same row are always empty.
-export function emptyLadder(lines) {
+function emptyLadder(lines) {
   return Array.from({ length: AMIDA_ROWS }, () => new Array(Math.max(0, lines - 1)).fill(false));
 }
 
@@ -56,11 +56,6 @@ export function tracePath(rungs, start) {
   });
   points.push({ x: line, y: AMIDA_ROWS + 1 });
   return { points, end: line };
-}
-
-// Where each top line ends: ends[top] = bottom.
-export function ladderEnds(rungs, lines) {
-  return Array.from({ length: lines }, (_, start) => tracePath(rungs, start).end);
 }
 
 // The words at the bottom: as many as there are lines. Lines typed as "" are skipped; if nothing

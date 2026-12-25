@@ -8,6 +8,7 @@ import { canvasToBlob } from "../shared/js/canvas.js";
 import { copyImage } from "../shared/js/clipboard.js";
 import { History } from "../shared/js/history.js";
 import { createMenus } from "../shared/js/menus.js";
+import { makeCanvas, fitWithin } from "../shared/js/photo.js";
 import "../shared/js/guide.js";
 
 const MAX_IMAGE_PX = 4000; // longest side; larger photos are shrunk so the canvas stays responsive
@@ -110,15 +111,11 @@ async function openImage(blob, name) {
     showStatus("この画像は開けませんでした。PNGやJPEGの画像を選んでください", { error: true });
     return;
   }
-  const scale = Math.min(1, MAX_IMAGE_PX / Math.max(img.naturalWidth, img.naturalHeight));
-  const w = Math.max(1, Math.round(img.naturalWidth * scale));
-  const h = Math.max(1, Math.round(img.naturalHeight * scale));
-  const base = document.createElement("canvas");
-  base.width = w;
-  base.height = h;
-  base.getContext("2d").drawImage(img, 0, 0, w, h);
+  const { width, height } = fitWithin(img.naturalWidth, img.naturalHeight, MAX_IMAGE_PX);
+  const base = makeCanvas(width, height);
+  base.getContext("2d").drawImage(img, 0, 0, width, height);
   start(base, name);
-  if (scale < 1) showStatus("大きな画像なので、少し縮小して開きました");
+  if (Math.max(img.naturalWidth, img.naturalHeight) > MAX_IMAGE_PX) showStatus("大きな画像なので、少し縮小して開きました");
   else if (isHeic(blob)) hideStatus();
 }
 
@@ -562,50 +559,60 @@ function distToSegment(px, py, x1, y1, x2, y2) {
   return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
 }
 
+// Whether (x, y) is inside box `b` widened by `tol` on every side.
+function insideBox(b, x, y, tol) {
+  return x >= b.x - tol && x <= b.x + b.w + tol && y >= b.y - tol && y <= b.y + b.h + tol;
+}
+
+// Whether a line of points (pen, marker) passes within `reach` of (x, y).
+function nearPoints(points, x, y, reach) {
+  if (points.length === 1) return Math.hypot(x - points[0][0], y - points[0][1]) <= reach;
+  for (let i = 1; i < points.length; i++) {
+    if (distToSegment(x, y, points[i - 1][0], points[i - 1][1], points[i][0], points[i][1]) <= reach) return true;
+  }
+  return false;
+}
+
+function hitsEllipse(it, x, y, tol) {
+  const b = box(it);
+  const rx = b.w / 2;
+  const ry = b.h / 2;
+  if (rx < 1 || ry < 1) return distToSegment(x, y, b.x, b.y, b.x + b.w, b.y + b.h) <= tol;
+  const r = Math.hypot((x - b.x - rx) / rx, (y - b.y - ry) / ry);
+  if (it.fill) return r <= 1 + tol / Math.min(rx, ry);
+  return Math.abs(r - 1) * Math.min(rx, ry) <= strokeWidth(it) / 2 + tol;
+}
+
+// rect, mosaic: a filled one anywhere inside, an outline only near its edges.
+function hitsRect(it, x, y, tol) {
+  const b = box(it);
+  if (!insideBox(b, x, y, tol)) return false;
+  if (it.fill || it.type === "mosaic") return true;
+  const edge = strokeWidth(it) / 2 + tol;
+  return x <= b.x + edge || x >= b.x + b.w - edge || y <= b.y + edge || y >= b.y + b.h - edge;
+}
+
 function hits(it, x, y, tol) {
   switch (it.type) {
     case "line":
     case "arrow":
       return distToSegment(x, y, it.x1, it.y1, it.x2, it.y2) <= strokeWidth(it) / 2 + tol;
     case "pen":
-    case "marker": {
-      const reach = (it.type === "pen" ? strokeWidth(it) : markerWidth(it)) / 2 + tol;
-      const p = it.points;
-      if (p.length === 1) return Math.hypot(x - p[0][0], y - p[0][1]) <= reach;
-      for (let i = 1; i < p.length; i++) {
-        if (distToSegment(x, y, p[i - 1][0], p[i - 1][1], p[i][0], p[i][1]) <= reach) return true;
-      }
-      return false;
-    }
+      return nearPoints(it.points, x, y, strokeWidth(it) / 2 + tol);
+    case "marker":
+      return nearPoints(it.points, x, y, markerWidth(it) / 2 + tol);
     case "number":
       return Math.hypot(x - it.x, y - it.y) <= numberRadius(it) + tol;
-    case "text": {
-      const b = textBox(it);
-      return x >= b.x - tol && x <= b.x + b.w + tol && y >= b.y - tol && y <= b.y + b.h + tol;
-    }
+    case "text":
+      return insideBox(textBox(it), x, y, tol);
     case "callout": {
       const b = calloutBox(it);
-      const inBox = x >= b.x - tol && x <= b.x + b.w + tol && y >= b.y - tol && y <= b.y + b.h + tol;
-      return inBox || distToSegment(x, y, it.tx, it.ty, b.x + b.w / 2, b.y + b.h / 2) <= strokeWidth(it) + tol;
+      return insideBox(b, x, y, tol) || distToSegment(x, y, it.tx, it.ty, b.x + b.w / 2, b.y + b.h / 2) <= strokeWidth(it) + tol;
     }
-    case "ellipse": {
-      const b = box(it);
-      const rx = b.w / 2;
-      const ry = b.h / 2;
-      if (rx < 1 || ry < 1) return distToSegment(x, y, b.x, b.y, b.x + b.w, b.y + b.h) <= tol;
-      const r = Math.hypot((x - b.x - rx) / rx, (y - b.y - ry) / ry);
-      if (it.fill) return r <= 1 + tol / Math.min(rx, ry);
-      return Math.abs(r - 1) * Math.min(rx, ry) <= strokeWidth(it) / 2 + tol;
-    }
-    default: {
-      // rect, mosaic
-      const b = box(it);
-      const inOuter = x >= b.x - tol && x <= b.x + b.w + tol && y >= b.y - tol && y <= b.y + b.h + tol;
-      if (!inOuter) return false;
-      if (it.fill || it.type === "mosaic") return true;
-      const edge = strokeWidth(it) / 2 + tol;
-      return x <= b.x + edge || x >= b.x + b.w - edge || y <= b.y + edge || y >= b.y + b.h - edge;
-    }
+    case "ellipse":
+      return hitsEllipse(it, x, y, tol);
+    default:
+      return hitsRect(it, x, y, tol);
   }
 }
 

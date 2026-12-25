@@ -4,6 +4,7 @@
 import { canvasToBlob } from "../shared/js/canvas.js";
 import { cleanJpeg, cleanPng, readInfo } from "../shared/js/exif.js";
 import { encodePalettePng } from "./png.js";
+import { fitWithin } from "../shared/js/photo.js";
 
 const MIN_SIDE = 160; // never shrink below this to reach a target size
 const ANALYSIS_SIDE = 512; // the picture is looked at this small to guess whether it is a drawing
@@ -121,8 +122,7 @@ function render(item, width, height, format) {
 
 function fit(item, maxSide) {
   const { width, height } = turnedSize(item.bitmap, item.rotation);
-  const k = maxSide ? Math.min(1, maxSide / Math.max(width, height)) : 1;
-  return { width: Math.max(1, Math.round(width * k)), height: Math.max(1, Math.round(height * k)) };
+  return fitWithin(width, height, maxSide || Infinity);
 }
 
 /* ---------- encoding ---------- */

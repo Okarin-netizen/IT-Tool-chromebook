@@ -585,6 +585,14 @@
     const blob = await new Promise((res) => c.toBlob(res, "image/jpeg", 0.95));
     return { blob, name: file.name.replace(/\.[^.]+$/, "") + ".jpg" };
   }
+  /* 同じフォルダに同じ名前があれば、拡張子の前に「_」を足す（大文字・小文字は同じとみなす） */
+  function uniqueFileName(name, used) {
+    const dot = name.lastIndexOf(".");
+    let fn = name;
+    while (used.has(fn.toLowerCase())) fn = fn.slice(0, dot) + "_" + fn.slice(dot);
+    used.add(fn.toLowerCase());
+    return fn;
+  }
   async function saveZip() {
     const named = $("peopleNamedOnly").checked;
     const withOthers = $("peopleOthers").checked;
@@ -621,10 +629,7 @@
             if (!cleaned.has(p.id)) cleaned.set(p.id, await cleanFile(p.file));
             entry = cleaned.get(p.id);
           }
-          let fn = entry.name;
-          const dot = fn.lastIndexOf(".");
-          while (usedNames.has(fn.toLowerCase())) fn = fn.slice(0, dot) + "_" + fn.slice(dot);
-          usedNames.add(fn.toLowerCase());
+          const fn = uniqueFileName(entry.name, usedNames);
           names.push(fn);
           zip.file(`${folder}/${fn}`, entry.blob);
           total++;

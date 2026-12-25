@@ -6,6 +6,7 @@ import { registerOffline } from "../shared/js/offline.js";
 import { loadText, saveText } from "../shared/js/storage.js";
 import { loadPdfLib } from "../shared/js/pdf-lib.js";
 import { canvasToBlob, grayscale, pixelRatio } from "../shared/js/canvas.js";
+import { makeCanvas, fitWithin } from "../shared/js/photo.js";
 import { createSortable } from "../shared/js/sortable.js";
 import { detectCorners, scanLook, warp } from "../shared/js/straighten.js";
 import "../shared/js/guide.js";
@@ -70,12 +71,8 @@ const state = {
 // turns any browser-readable format into JPEG, which PDFs can hold as-is.
 async function prepareImage(blob) {
   const bitmap = await createImageBitmap(blob);
-  const ratio = Math.min(1, MAX_IMAGE_PX / Math.max(bitmap.width, bitmap.height));
-  const width = Math.max(1, Math.round(bitmap.width * ratio));
-  const height = Math.max(1, Math.round(bitmap.height * ratio));
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
+  const { width, height } = fitWithin(bitmap.width, bitmap.height, MAX_IMAGE_PX);
+  const canvas = makeCanvas(width, height);
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = "#fff"; // transparent parts of PNGs become paper white
   ctx.fillRect(0, 0, width, height);
