@@ -8,6 +8,7 @@ import { registerOffline } from "../shared/js/offline.js";
 import { loadPdfLib, loadFontkit } from "../shared/js/pdf-lib.js";
 import { hexToRgb } from "../shared/js/color.js";
 import { canvasToBlob } from "../shared/js/canvas.js";
+import { makeCanvas, fitWithin } from "../shared/js/photo.js";
 import { History } from "../shared/js/history.js";
 import "../shared/js/guide.js";
 import { OFFLINE } from "../shared/js/vendor.js";
@@ -486,12 +487,8 @@ function focusItem(item) {
 // turns any browser-readable format into JPEG/PNG, the two that PDFs accept.
 async function prepareImage(file) {
   const bitmap = await createImageBitmap(file);
-  const ratio = Math.min(1, MAX_IMAGE_PX / Math.max(bitmap.width, bitmap.height));
-  const width = Math.max(1, Math.round(bitmap.width * ratio));
-  const height = Math.max(1, Math.round(bitmap.height * ratio));
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
+  const { width, height } = fitWithin(bitmap.width, bitmap.height, MAX_IMAGE_PX);
+  const canvas = makeCanvas(width, height);
   const ctx = canvas.getContext("2d");
   const keepAlpha = file.type === "image/png" || file.type === "image/gif";
   if (!keepAlpha) {
@@ -551,52 +548,12 @@ async function addImageFile(file) {
 }
 
 function addImageItem(view, img, x, y, w, h) {
-  const item = { id: nextItemId++, type: "image", page: view.num, x, y, w, h, bytes: img.bytes, format: img.format, url: img.url };
-
-  const box = document.createElement("div");
-  box.className = "titem iitem";
-  box.style.position = "absolute";
-  box.tabIndex = 0;
-  box.setAttribute("aria-label", "写真");
-
   const el = document.createElement("img");
   el.src = img.url;
   el.alt = "";
   el.draggable = false;
-
-  const del = document.createElement("div");
-  del.className = "tdel";
-  del.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-close"/></svg>';
-  del.title = "削除";
-
-  const resize = document.createElement("div");
-  resize.className = "resize";
-  resize.title = "ドラッグで大きさを変える";
-
-  box.append(el, del, resize);
-  view.layer.append(box);
-  Object.assign(item, { el, box });
-  state.items.push(item);
-  state.dirty = true;
-  layoutItem(item);
-  recordChange();
-
-  box.addEventListener("focus", () => setActive(item));
-  box.addEventListener("keydown", (e) => {
-    if (e.key === "Delete" || e.key === "Backspace") {
-      e.preventDefault();
-      removeItem(item);
-    }
-  });
-  del.addEventListener("pointerdown", (e) => {
-    e.preventDefault();
-    removeItem(item);
-  });
-  enableDrag(item, el);
-  enableResize(item, resize);
-
-  box.focus();
-  return item;
+  const item = { id: nextItemId++, type: "image", page: view.num, x, y, w, h, bytes: img.bytes, format: img.format, url: img.url };
+  return addBoxItem(view, item, el, { className: "iitem", label: "写真" });
 }
 
 // Photos keep their proportions; a white box (`free`) takes any shape.
@@ -687,22 +644,31 @@ function drawWhite(view, down) {
 }
 
 function addWhiteItem(view, x, y, w, h) {
-  const item = { id: nextItemId++, type: "white", page: view.num, x, y, w, h };
-  const box = document.createElement("div");
-  box.className = "titem witem";
-  box.style.position = "absolute";
-  box.tabIndex = 0;
-  box.setAttribute("aria-label", "白い四角");
   const el = document.createElement("div");
   el.className = "wrect";
   el.title = "ドラッグで移動";
+  const item = { id: nextItemId++, type: "white", page: view.num, x, y, w, h };
+  return addBoxItem(view, item, el, { className: "witem", label: "白い四角", resize: { free: true } });
+}
+
+// Puts a photo or white box on the page: `el` inside a box with a delete button and a resize
+// corner. It can be dragged, resized, and removed with Delete.
+function addBoxItem(view, item, el, { className, label, resize: resizeOptions }) {
+  const box = document.createElement("div");
+  box.className = `titem ${className}`;
+  box.style.position = "absolute";
+  box.tabIndex = 0;
+  box.setAttribute("aria-label", label);
+
   const del = document.createElement("div");
   del.className = "tdel";
   del.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-close"/></svg>';
   del.title = "削除";
+
   const resize = document.createElement("div");
   resize.className = "resize";
   resize.title = "ドラッグで大きさを変える";
+
   box.append(el, del, resize);
   view.layer.append(box);
   Object.assign(item, { el, box });
@@ -723,7 +689,8 @@ function addWhiteItem(view, x, y, w, h) {
     removeItem(item);
   });
   enableDrag(item, el);
-  enableResize(item, resize, { free: true });
+  enableResize(item, resize, resizeOptions);
+
   box.focus();
   return item;
 }

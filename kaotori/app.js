@@ -131,7 +131,9 @@
       bmpCache.delete(k);
       try {
         v.close();
-      } catch {}
+      } catch {
+        /* もう閉じている画像は、そのままでよい */
+      }
     }
     return b;
   }
@@ -586,7 +588,9 @@
     } finally {
       try {
         res.close?.();
-      } catch {}
+      } catch {
+        /* 結果を片付けられなくても、描いた絵には関係しない */
+      }
     }
   }
 
@@ -1751,7 +1755,9 @@
     for (const b of bmpCache.values())
       try {
         b.close();
-      } catch {}
+      } catch {
+        /* もう閉じている画像は、そのままでよい */
+      }
     bmpCache.clear();
     window.KAO_PEOPLE?.reset();
     refreshAll();

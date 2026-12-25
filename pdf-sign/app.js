@@ -23,6 +23,7 @@ import { OFFLINE } from "../shared/js/vendor.js";
 const FINGER_TOOLS = new Set(["select"]);
 const SIGN_PT = 0.4; // signature pad units → PDF points when first placed
 const MAX_SIGNS = 5;
+const HIT_PX = 4; // how close (screen px) a press must be to a mark to pick it
 const STORE = { name: "pdf-sign-name", signs: "pdf-sign-signatures" };
 
 const $ = (id) => document.getElementById(id);
@@ -248,7 +249,7 @@ function onPointerDown(e, view) {
   } else if (state.tool === "stamp") {
     // A press on a stamp moves it; a tap on it still adds a new one on top.
     const stamp = newStamp(state.stamp, view.id, x, y);
-    const hit = editor.itemAt(view.id, x, y, 4 / state.scale, ["stamp"]);
+    const hit = editor.itemAt(view.id, x, y, HIT_PX / state.scale, ["stamp"]);
     if (hit) editor.dragOrTap(e, view, hit, point, () => { state.items.push(stamp); commit(); select(stamp); });
     else editor.placeFrom(e, view, stamp, point);
   } else if (state.tool === "sign") {

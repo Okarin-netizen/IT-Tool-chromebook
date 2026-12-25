@@ -553,7 +553,9 @@
       try {
         const st = await vt.computePacketStats(120);
         if (st.averagePacketRate > 1) fps = st.averagePacketRate;
-      } catch {}
+      } catch {
+        /* 測れない動画は 30 コマ/秒 とみなす */
+      }
       const canDecode = await vt.canDecode();
       state.info = { w, h, duration, fps, codec: vt.codec, audio: at ? at.codec : null, canDecode };
       info.innerHTML = "";
@@ -1246,7 +1248,9 @@
     if (conversion) {
       try {
         await conversion.cancel();
-      } catch {}
+      } catch {
+        /* 止められなくても cancelFlag を見て書き出しの側が終わる */
+      }
     }
   });
 

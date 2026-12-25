@@ -25,6 +25,7 @@ const FINGER_TOOLS = new Set(["select"]);
 // Tools kept in the 「その他」 menu, so the toolbar fits in two rows on an 11.6-inch screen.
 const MORE_TOOLS = ["marker", "text"];
 const SCORE_H = 34; // height of a new score, in page points
+const HIT_PX = 4; // how close (screen px) a press must be to a mark to pick it
 const QSCORE_H = 22; // … and of a question's score
 const OUT_SUFFIX = "_採点済";
 const STORE = { max: "pdf-grade-score-max", comments: "pdf-grade-comments-v1" };
@@ -668,7 +669,7 @@ function onPointerDown(e, view) {
   commitEditor();
   const point = editor.pagePoint(e, view);
   const [x, y] = point;
-  const tolerance = 4 / state.scale;
+  const tolerance = HIT_PX / state.scale;
 
   if (state.tool === "area") {
     chooseAreaFrom(e, view, point);
@@ -702,41 +703,47 @@ function onPointerDown(e, view) {
     else openEditor(newQscore(view, x, y), true);
   } else if (state.tool === "score") {
     e.preventDefault();
-    const existing = scoreOf(view.file);
-    const total = qscoresOf(view.file).length ? sumOf(qscoresOf(view.file)) : null;
-    if (existing && existing.page === view.id && hits(existing, x, y, tolerance)) {
-      // A press moves the score; a tap types it again (with question scores the total is
-      // counted, not typed).
-      editor.dragOrTap(e, view, existing, point, () => total === null && openEditor(existing));
-    } else if (existing) {
-      // One score per student: clicking somewhere else moves it there.
-      const score = history.edit(existing);
-      score.page = view.id;
-      score.x = x;
-      score.y = y - score.h / 2;
-      commit();
-      renderPageInk(existing.page);
-      if (total === null) openEditor(score);
-      else renderPageInk(score.page);
-    } else if (total !== null) {
-      const score = { type: "score", page: view.id, value: total, max: state.scoreMax, color: state.color, x, y: y - SCORE_H / 2, w: 0, h: SCORE_H };
-      fitWidth(score);
-      state.items.push(score);
-      commit();
-      renderPageInk(view.id);
-    } else {
-      openEditor({
-        type: "score", page: view.id, value: "", max: state.scoreMax, color: state.color,
-        x, y: y - SCORE_H / 2, w: 0, h: SCORE_H,
-      }, true);
-    }
+    pressWithScoreTool(e, view, point, tolerance);
+  }
+}
+
+// The 点数 tool: each student has one score. With question scores (qscore) it shows their
+// total, which is counted, not typed.
+function pressWithScoreTool(e, view, point, tolerance) {
+  const [x, y] = point;
+  const existing = scoreOf(view.file);
+  const total = qscoresOf(view.file).length ? sumOf(qscoresOf(view.file)) : null;
+  if (existing && existing.page === view.id && hits(existing, x, y, tolerance)) {
+    // A press moves the score; a tap types it again.
+    editor.dragOrTap(e, view, existing, point, () => total === null && openEditor(existing));
+  } else if (existing) {
+    // Clicking somewhere else moves the score there.
+    const score = history.edit(existing);
+    score.page = view.id;
+    score.x = x;
+    score.y = y - score.h / 2;
+    commit();
+    renderPageInk(existing.page);
+    if (total === null) openEditor(score);
+    else renderPageInk(score.page);
+  } else if (total !== null) {
+    const score = { type: "score", page: view.id, value: total, max: state.scoreMax, color: state.color, x, y: y - SCORE_H / 2, w: 0, h: SCORE_H };
+    fitWidth(score);
+    state.items.push(score);
+    commit();
+    renderPageInk(view.id);
+  } else {
+    openEditor({
+      type: "score", page: view.id, value: "", max: state.scoreMax, color: state.color,
+      x, y: y - SCORE_H / 2, w: 0, h: SCORE_H,
+    }, true);
   }
 }
 
 function onDoubleClick(e, view) {
   if (state.tool !== "select") return;
   const [x, y] = editor.pagePoint(e, view);
-  const item = editor.itemAt(view.id, x, y, 4 / state.scale, ["text", "score", "qscore"]);
+  const item = editor.itemAt(view.id, x, y, HIT_PX / state.scale, ["text", "score", "qscore"]);
   if (item && !(item.type === "score" && qscoresOf(view.file).length)) openEditor(item);
 }
 
