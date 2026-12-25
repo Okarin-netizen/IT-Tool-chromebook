@@ -85,8 +85,8 @@
 .pauto canvas{width:20px;height:20px;border-radius:50%;object-fit:cover}
 .pauto canvas,.prep{display:block}
 #busyCancel{margin-top:10px}
-.pdock{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0 4px;background:linear-gradient(to bottom,transparent,var(--bg) 30%)}
-.pdock .newzone{padding:10px;background:var(--panel)}
+.pdock{pointer-events:none;position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0 4px;background:linear-gradient(to bottom,transparent,var(--bg) 30%)}
+.pdock .newzone{pointer-events:auto;padding:10px;background:var(--panel)}
 @media (max-width:700px){.pdock{grid-template-columns:1fr}}
 
 /* Pointer events, so a finger or pen can add faces and move the crop on a touch screen. */

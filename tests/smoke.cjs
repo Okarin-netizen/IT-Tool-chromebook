@@ -1862,6 +1862,9 @@ const TOOLS = {
       // (A person left with no faces is dropped from the list.)
       const people = () => t.page.evaluate(() => KAO_PEOPLE._groups().map((g) => `${g.id}:${g.faces.length}`).join(","));
       const before = await people();
+      // On a short screen (iPad) the face can sit under the drop areas fixed at the bottom,
+      // so scroll it into the open first, as a person would.
+      await t.page.locator(".pface").evaluate((el) => el.scrollIntoView({ block: "center" }));
       const from = await t.page.locator(".pface").boundingBox();
       const to = await t.page.locator(".pdock .newzone:not(.exclude)").boundingBox();
       await t.page.mouse.move(from.x + 30, from.y + 30);
