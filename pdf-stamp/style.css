@@ -138,7 +138,7 @@ body {
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip {
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--surface);
   color: var(--text);
   font: inherit;
@@ -208,7 +208,7 @@ body {
 .insert-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .insert-chip {
   min-height: 30px; padding: 0 10px;
-  border: 1px solid var(--line); border-radius: 15px;
+  border: 1px solid var(--line); border-radius: 4px;
   background: var(--surface); color: var(--text); font: inherit; font-size: 12.5px; cursor: pointer;
 }
 .insert-chip:hover { border-color: var(--accent); }

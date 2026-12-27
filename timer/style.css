@@ -56,7 +56,7 @@ body {
 
 .btn.icon { font-size: 18px; }
 .btn.big { min-height: 48px; min-width: 120px; font-size: 16px; padding: 0 18px; }
-.btn.chip { border-radius: 999px; }
+.btn.chip { border-radius: 4px; }
 .btn.chip.selected { border-color: var(--accent); color: var(--accent); font-weight: bold; }
 
 .tabs { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 6px; }
@@ -90,7 +90,8 @@ body {
   color: var(--accent);
 }
 
-.dial { position: relative; width: min(80vw, 56vh, 420px); aspect-ratio: 1; }
+/* The digits are sized by the dial (cqi), so they stay inside the ring however small it gets. */
+.dial { position: relative; width: min(80vw, 56vh, 420px); aspect-ratio: 1; container-type: inline-size; }
 .dial svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .track, .ring { fill: none; stroke-width: 10; }
 .track { stroke: var(--track); }
@@ -101,12 +102,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: clamp(40px, min(16vw, 11vh), 96px);
+  font-size: clamp(28px, min(16vw, 11vh), 96px);
+  font-size: min(23cqi, 96px);
   font-weight: bold;
   font-variant-numeric: tabular-nums;
   letter-spacing: .02em;
 }
-.display.small { font-size: clamp(32px, min(12vw, 8vh), 72px); }
+.display.small { font-size: clamp(24px, min(12vw, 8vh), 72px); font-size: min(16cqi, 72px); }
 body.done .display { animation: blink 1s steps(2, start) infinite; color: var(--accent); }
 @keyframes blink { to { visibility: hidden; } }
 

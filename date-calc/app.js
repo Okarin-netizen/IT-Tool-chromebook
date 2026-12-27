@@ -149,9 +149,18 @@ function renderAfter() {
     return;
   }
   const result = moveDate(start, amount, $("after-unit").value, state.direction);
-  $("after-result").textContent = dateWords(result);
+  const words = dateWords(result);
+  showBig($("after-result"), words.replace(/（.）$/, ""), words.match(/（.）$/)[0]);
   $("after-wareki").textContent = warekiWords(result);
   $("after-note").textContent = fromTodayWords(result);
+}
+
+/* A big answer: the number large, its unit or weekday small after it ("30" 日, "1月26日" （火）). */
+function showBig(output, main, small) {
+  const tail = document.createElement("span");
+  tail.className = "result-small";
+  tail.textContent = small;
+  output.replaceChildren(main, tail);
 }
 
 /* ---------- 2つの日付のあいだ ---------- */
@@ -180,7 +189,7 @@ function renderBetween() {
   const reversed = end < start;
   if (reversed) [start, end] = [end, start];
   const days = daysBetween(start, end);
-  $("between-result").textContent = `${days}日`;
+  showBig($("between-result"), String(days), "日");
   $("between-sub").textContent = `${dateWords(start)} から ${dateWords(end)} まで${reversed ? "（日にちを入れかえて計算）" : ""}`;
   const counts = countDaysOff(start, end);
   const rows = [

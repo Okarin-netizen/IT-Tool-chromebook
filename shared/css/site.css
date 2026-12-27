@@ -52,6 +52,8 @@ body {
   line-height: 1.5;
 }
 a { color: var(--accent); }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 
 /* ---------- left menu ---------- */
 
@@ -213,7 +215,7 @@ body.searching .desc { -webkit-line-clamp: unset; }
 .empty p:first-child { color: var(--text); font-weight: 700; }
 .hint { margin: 0; color: var(--muted); font-size: 13px; }
 /* 先生用 / 生徒用 (使う人で見る): one line on what the list is */
-.who-note { margin: 12px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--side); color: var(--muted); font-size: 13px; }
+.who-note { margin: 12px 0 0; padding: 8px 12px; border-radius: 4px; background: var(--side); color: var(--muted); font-size: 13px; }
 body[data-view="teacher"] .for, body[data-view="student"] .for { display: none; }
 
 /* Favorites: the star on each card */
@@ -250,16 +252,18 @@ body.searching .quick { display: none; }
 
 /* ---------- update history ---------- */
 
-.log { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-.log th, .log td { padding: 8px 4px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+/* Long notes: keep lines short (about 45 characters) and the lines apart, so the eye finds the next line */
+.log { width: 100%; max-width: 820px; border-collapse: collapse; font-size: 14px; line-height: 1.75; }
+.log th, .log td { padding: 12px 4px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .log th { width: 10em; color: var(--muted); font-weight: 400; white-space: nowrap; }
 .log ul { margin: 0; padding-left: 1.2em; }
-.log li + li { margin-top: 3px; }
+.log li + li { margin-top: 8px; }
 .more { display: inline-block; margin-top: 10px; font-size: 13px; }
 
 /* ---------- このサイトについて ---------- */
 
-.doc { max-width: 760px; font-size: 14.5px; }
+.doc { max-width: 760px; font-size: 14.5px; line-height: 1.75; }
+.doc li + li { margin-top: 4px; }
 .doc h2 { margin-top: 30px; }
 .facts { display: grid; grid-template-columns: 8em 1fr; gap: 8px 12px; margin: 0; }
 .facts dt { color: var(--muted); }

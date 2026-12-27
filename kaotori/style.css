@@ -81,7 +81,7 @@
 .newzone{border-style:dashed;text-align:center;color:var(--muted);padding:14px}
 .newzone.exclude{color:var(--warn)}
 /* v1.6.0 */
-.pauto{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb, var(--accent) 35%, transparent);border-radius:999px;padding:1px 8px 1px 2px;white-space:nowrap}
+.pauto{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb, var(--accent) 35%, transparent);border-radius:4px;padding:1px 8px 1px 2px;white-space:nowrap}
 .pauto canvas{width:20px;height:20px;border-radius:50%;object-fit:cover}
 .pauto canvas,.prep{display:block}
 #busyCancel{margin-top:10px}

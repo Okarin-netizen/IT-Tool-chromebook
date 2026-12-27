@@ -147,8 +147,8 @@ function renderStart() {
     ? "出てきたことばを、ローマ字で打ちます。「し」は shi でも si でもOK。いろいろな打ち方に対応しています。"
     : "出てきた英語を、そのとおりに打ちます。大文字は Shift を押しながら打ちます。";
   els.customHint.textContent = settings.lang === "ja"
-    ? "1行に1つ。「漢字,よみ」の形で書きます（例: 光合成,こうごうせい）。ひらがなだけなら、よみは書かなくてOK。"
-    : "1行に1つ、打つ英語を書きます（例: I am a student.）。";
+    ? "1行に1つ。「漢字,よみ」の形で書きます（例：光合成,こうごうせい）。ひらがなだけなら、よみは書かなくてOK。"
+    : "1行に1つ、打つ英語を書きます（例：I am a student.）。";
   els.customText.value = custom[settings.lang];
   els.customText.placeholder = settings.lang === "ja" ? "光合成,こうごうせい\n二酸化炭素,にさんかたんそ\nありがとう" : "I am a student.\nThis is my pen.";
   els.custom.open = settings.source === "custom";

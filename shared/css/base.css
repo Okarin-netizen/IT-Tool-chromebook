@@ -42,6 +42,13 @@
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
+/* ---------- text ---------- */
+
+/* Headings break at balanced points and paragraphs avoid a lone character on the last line
+   (browsers that don't know these just ignore them). */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
 /* ---------- first screen, messages, drop target ---------- */
 
 .welcome h1 { margin-top: 0; font-size: 24px; }
