@@ -74,7 +74,7 @@ body {
   cursor: pointer;
 }
 .tab + .tab { border-left: 1px solid var(--line); }
-.tab[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; }
+.tab[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-on-page); font-weight: 600; }
 
 .view {
   flex: 1;

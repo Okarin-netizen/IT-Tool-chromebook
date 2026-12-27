@@ -567,7 +567,7 @@
       };
       line(`${w}×${h}　${fmtTime(duration)}　${Math.round(fps * 10) / 10}コマ/秒`);
       line(
-        `映像: ${codecName(vt.codec)}　音声: ${at ? codecName(at.codec) : "なし"}　${(file.size / 1048576).toFixed(1)}MB`,
+        `映像：${codecName(vt.codec)}　音声：${at ? codecName(at.codec) : "なし"}　${(file.size / 1048576).toFixed(1)}MB`,
       );
       if (!canDecode) {
         line(
@@ -859,7 +859,7 @@
           lastProgressAt = now;
           const done = Math.min(1, frame.timestamp / Math.max(0.001, duration));
           busy.setText(
-            `顔を探しています… ${Math.round(done * 100)}%\n見つかった顔: ${tracker.tracks.length}　残り ${restTimeText(startedAt, done)}`,
+            `顔を探しています… ${Math.round(done * 100)}%\n見つかった顔：${tracker.tracks.length}　残り ${restTimeText(startedAt, done)}`,
           );
           busy.setBar(done);
           drawAnalyzePreview(previewCtx, frame.canvas, faces);

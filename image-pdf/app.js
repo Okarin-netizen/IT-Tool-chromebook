@@ -188,7 +188,7 @@ function card(img, index, opts) {
   const num = document.createElement("span");
   num.className = "card-num";
   num.textContent = index + 1;
-  num.title = `${index + 1}ページ目: ${img.name}`;
+  num.title = `${index + 1}ページ目：${img.name}`;
   const bar = document.createElement("div");
   bar.className = "card-bar";
   bar.append(

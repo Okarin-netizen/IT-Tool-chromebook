@@ -98,7 +98,7 @@ function trimZeros(text) {
   return text.includes(".") ? text.replace(/0+$/, "").replace(/\.$/, "") : text;
 }
 
-// 画面に出す文字にする。有効数字10けた、3けたごとの「,」、とても大きい・小さい数は「1.5 × 10^-7」
+// 画面に出す文字にする。有効数字10けた、3けたごとの「,」、とても大きい・小さい数は「1.5 × 10⁻⁷」（指数は上つきの小さい数字）
 export function formatNumber(n) {
   if (!Number.isFinite(n)) return String(n);
   // 有効数字10けたに丸めてから考える（0.1+0.2 → 0.3）
@@ -107,7 +107,7 @@ export function formatNumber(n) {
   const abs = Math.abs(rounded);
   if (abs >= 1e15 || abs < 1e-6) {
     const [mantissa, exponent] = rounded.toExponential(9).split("e");
-    return `${trimZeros(mantissa)} × 10^${Number(exponent)}`;
+    return `${trimZeros(mantissa)} × 10${superscript(Number(exponent))}`;
   }
   const sign = rounded < 0 ? "-" : "";
   // 1e-6 以上 1e15 未満なら toFixed は指数の形にならない
@@ -115,4 +115,9 @@ export function formatNumber(n) {
   const [intPart, fracPart] = trimZeros(abs.toFixed(Math.min(decimals, 100))).split(".");
   const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return sign + grouped + (fracPart ? `.${fracPart}` : "");
+}
+
+// -7 → "⁻⁷"
+function superscript(n) {
+  return String(n).replace(/[-0-9]/g, (c) => "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"["-0123456789".indexOf(c)]);
 }
