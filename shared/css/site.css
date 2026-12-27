@@ -206,10 +206,10 @@ h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   line-height: 1.5;
 }
 body.searching .desc { -webkit-line-clamp: unset; }
-.new { margin-left: 6px; padding: 0 5px; border-radius: 3px; background: var(--new); color: #fff; font-size: 11px; font-weight: 400; vertical-align: 1px; }
+.new { margin-left: 6px; padding: 0 5px; border-radius: 3px; background: var(--new); color: #fff; font-size: 12px; font-weight: 400; vertical-align: 1px; }
 @media (prefers-color-scheme: dark) { .new, .news b { color: #1d2127; } }
 .new, .for { white-space: nowrap; }
-.for { margin-left: 6px; padding: 0 5px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); font-size: 11px; font-weight: 400; vertical-align: 1px; }
+.for { margin-left: 6px; padding: 0 5px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); font-size: 12px; font-weight: 400; vertical-align: 1px; }
 .empty { margin: 24px 4px; color: var(--muted); }
 .empty p { margin: 0 0 6px; }
 .empty p:first-child { color: var(--text); font-weight: 700; }

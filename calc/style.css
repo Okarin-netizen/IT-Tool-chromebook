@@ -12,7 +12,7 @@
   --key: #ffffff;
   --key-fn: #eef0f3;
   --key-op: #e4e6f8;
-  --error: #c0392b;
+  --error: #b3261e;
 }
 
 html, body { height: 100%; margin: 0; }
@@ -92,7 +92,7 @@ h2 { margin: 0; font-size: 16px; }
 .angle {
   border: 1px solid var(--accent);
   background: var(--surface);
-  color: var(--accent);
+  color: var(--accent-on-page);
   border-radius: 4px;
   font: inherit;
   font-size: 12px;
@@ -285,6 +285,7 @@ h2 { margin: 0; font-size: 16px; }
 }
 
 @media (prefers-color-scheme: dark) {
+  html:root { --error: #ff8a7a; }
   .func.error { background: color-mix(in srgb, var(--error) 18%, var(--surface)); }
 }
 

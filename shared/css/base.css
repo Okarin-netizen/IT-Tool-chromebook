@@ -11,6 +11,8 @@
    The grays are the top page's warm grays (shared/css/site.css), so a tool looks like part of the
    same site, and corners are small (4px for buttons and fields, 6px for boxes) like the top page. */
 :root { --surface: #fff; --soft: #eceae5; --subtle: #f7f6f3; }
+/* Text drawn in the tool's color (links, the pick area, a chosen tab). Dark mode lightens it below. */
+:root { --accent-on-page: var(--accent-dark); }
 
 /* ---------- app bar ---------- */
 
@@ -146,7 +148,7 @@ p, li { text-wrap: pretty; }
   min-height: 112px; margin: 16px 0; padding: 16px;
   border: 2px dashed var(--accent); border-radius: 6px;
   background: color-mix(in srgb, var(--accent) 7%, transparent);
-  color: var(--accent-dark); text-align: center; cursor: pointer;
+  color: var(--accent-on-page); text-align: center; cursor: pointer;
 }
 .pick-zone strong { font-size: 20px; }
 .pick-zone span { font-size: 14px; color: var(--muted); }
@@ -236,6 +238,8 @@ button:has(> .mini-text) { flex-direction: column; gap: 2px; width: auto !import
     --key-fn: #323842;
     --key-op: #383d5e;
     --track: #3a3f48;
+    /* --accent-dark is too dark to read on the dark ground */
+    --accent-on-page: color-mix(in srgb, var(--accent) 45%, #fff);
   }
   .btn.tool.selected, .btn.pen-only-btn.selected, .segmented input:checked + span { color: var(--text); }
   .welcome, .card, .panel { box-shadow: 0 0 0 1px var(--line); }

@@ -12,8 +12,8 @@ h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .sub{margin:0;color:var(--muted);font-size:13px}
 .topright{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .offline{display:flex;align-items:center;gap:8px;border:1px solid color-mix(in srgb, var(--accent) 35%, transparent);background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:4px 14px 4px 10px;cursor:pointer;text-align:left;line-height:1.25}
-.offline strong{display:block;font-size:13px}
-.offline small{display:block;font-size:11px;color:var(--muted)}
+.offline strong{display:block;font-size:13px;color:var(--accent-on-page)}
+.offline small{display:block;font-size:12px;color:var(--muted)}
 .ver{font-size:13px;font-weight:normal;color:var(--muted)}
 .about{max-height:88vh;overflow:auto}
 .about h4{margin:18px 0 6px;font-size:14px}
@@ -58,9 +58,9 @@ h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .seg-btn{flex:1;border:0;background:var(--surface);padding:7px 8px;cursor:pointer;white-space:nowrap}
 .seg-btn.active{background:var(--accent);color:var(--accent-ink)}
 .more{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
-.more summary{cursor:pointer;color:var(--accent);font-size:13px}
-.foot{font-size:11.5px;color:var(--muted);padding:0 4px}
-.foot a{color:var(--accent)}
+.more summary{cursor:pointer;color:var(--accent-on-page);font-size:13px}
+.foot{font-size:12px;color:var(--muted);padding:0 4px}
+.foot a{color:var(--accent-on-page)}
 .tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line);background:var(--panel)}
 .tab{border:0;background:none;padding:8px 14px;border-bottom:3px solid transparent;cursor:pointer;color:var(--muted)}
 .tab.active{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
@@ -71,6 +71,8 @@ h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .viewbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .ptitle{font-weight:600;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stage{flex:1;overflow:auto;background:#2b2f36;min-height:0;position:relative}
+/* On the dark stage the muted gray is too dark to read */
+.stage .empty{color:#c4c7cd}
 .stage canvas{display:block;margin:0 auto;cursor:crosshair}
 .busy{position:fixed;inset:0;background:rgba(20,24,32,.45);display:grid;place-items:center;z-index:50}
 .busy[hidden]{display:none}
@@ -83,11 +85,12 @@ dialog{border:0;border-radius: 6px;padding:0;max-width:96vw;box-shadow:0 20px 60
 dialog::backdrop{background:rgba(20,24,32,.55)}
 .about h3{margin-top:0}
 /* 安心して使うための説明 */
-.card.safe{border-color:#9fd3b0;background:#f2fbf5}
+/* The safety notes: a plain light gray box (green would be a second color next to the tool's own) */
+.card.safe{background:var(--subtle)}
 .card.safe h2{font-size:14px;margin:0 0 6px}
 .card.safe ul{margin:0;padding-left:1.2em;font-size:13.5px;line-height:1.6}
-.card.safe a{color:var(--accent);font-size:13px}
-@media (prefers-color-scheme: dark){.card.safe{background:#13261a;border-color:#2f5d3e}}
+.card.safe a{color:var(--accent-on-page);font-size:13px}
+@media (prefers-color-scheme: dark){.card.safe{background:var(--soft)}}
 
 /* Shared app bar (base.css) */
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;flex:none}
