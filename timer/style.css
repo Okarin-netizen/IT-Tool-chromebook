@@ -6,14 +6,14 @@
   --text: #111418;
   --muted: #5c5f66;
   --line: #dad7d0;
-  --accent: #c03a2a;
-  --accent-dark: #a03022;
+  --accent: #507a00;
+  --accent-dark: #426400;
   --accent-text: #ffffff;
   --track: #d6dae1;
 }
 
-/* Break phases switch the accent to green. */
-body.rest { --accent: #2b8463; --accent-dark: #226b50; }
+/* Break phases switch the accent to blue (the tool itself is green). */
+body.rest { --accent: #2a6fb0; --accent-dark: #225a90; }
 body.stopwatch { --accent: #3565c9; --accent-dark: #2a52a8; }
 /* The last minutes of a timer: orange, then red. */
 body.warn { --accent: #d9480f; --accent-dark: #b33c0c; }
@@ -215,12 +215,12 @@ body.fullscreen.exam .dial { width: min(60vw, 50vh); }
     --text: #f7f8fa;
     --muted: #9aa1ab;
     --line: #3a3f48;
-    --accent: #f08a7c;
-    --accent-dark: #f4a397;
+    --accent: #9fca57;
+    --accent-dark: #b6d77f;
     --accent-text: #1f2329;
     --track: #3a3f48;
   }
-  body.rest { --accent: #6fcf9f; --accent-dark: #8fdcb5; }
+  body.rest { --accent: #8fb8e8; --accent-dark: #a9c8ee; }
   body.stopwatch { --accent: #8fb0f0; --accent-dark: #a9c2f4; }
   body.warn { --accent: #ffa94d; --accent-dark: #ffc078; }
   body.urgent { --accent: #ff8787; --accent-dark: #ffa8a8; }

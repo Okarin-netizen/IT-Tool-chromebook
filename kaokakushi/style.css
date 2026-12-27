@@ -2,8 +2,8 @@
 :root{
   /* The shared look is in ../shared/css/base.css (which also switches these to dark colors) and ../shared/css/kao-common.css. */
   --bg: #f2f1ee; --bar:#ffffff; --text: #111418; --muted: #5c5f66; --line: #dad7d0;
-  --accent:#c2571a; /* the tool's color: also in icon.svg, manifest.webmanifest and theme-color */
-  --accent-dark:#9a4514; --accent-text:#ffffff;
+  --accent:#b0306a; /* the tool's color: also in icon.svg, manifest.webmanifest and theme-color */
+  --accent-dark:#902757; --accent-text:#ffffff;
   --accent-soft:color-mix(in srgb, var(--accent) 12%, #fff);
   /* Names this tool's own rules use, kept as aliases of the shared ones. */
   --panel:var(--surface); --ink:var(--text); --accent-ink:var(--accent-text);

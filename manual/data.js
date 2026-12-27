@@ -40,7 +40,7 @@ export const MANUAL = [
     note: "PDFはこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "pdf-sign", name: "PDFに手書き・ハンコ", group: "PDF", who: "all", color: "#bd3b58",
+    id: "pdf-sign", name: "PDFに手書き・ハンコ", group: "PDF", who: "all", color: "#3565c9",
     lead: "プリントのPDFにペンで書き込んだり、ハンコや署名を押したりして保存します。",
     when: [
       "PDFのプリントに手書きで答えを書きたい",
@@ -76,7 +76,7 @@ export const MANUAL = [
     note: "PDF・署名・名前はこのChromebookの中だけで処理・保存され、どこにも送信されません。",
   },
   {
-    id: "pdf-pages", name: "PDF結合・分割・回転", group: "PDF", who: "all", color: "#2b8463",
+    id: "pdf-pages", name: "PDF結合・分割・回転", group: "PDF", who: "all", color: "#3565c9",
     lead: "PDFを1つにまとめたり、必要なページだけ抜き出したり、向きを直したりします。",
     when: [
       "いくつかのPDFを1つのファイルにまとめたい",
@@ -110,7 +110,7 @@ export const MANUAL = [
     note: "PDFはこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "image-pdf", name: "画像→PDF", group: "PDF", who: "all", color: "#b84a28",
+    id: "image-pdf", name: "画像→PDF", group: "PDF", who: "all", color: "#3565c9",
     lead: "ノートやプリントの写真を並べかえて、1つのPDFにまとめます。",
     when: [
       "ノートやワークの写真を、1つのファイルで提出したい",
@@ -146,7 +146,7 @@ export const MANUAL = [
     note: "写真はこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "pdf-compress", name: "PDF圧縮", group: "PDF", who: "all", color: "#9a6a12",
+    id: "pdf-compress", name: "PDF圧縮", group: "PDF", who: "all", color: "#3565c9",
     lead: "写真やスキャンの入ったPDFを軽くします。提出のサイズ制限に引っかかるときに使います。",
     when: [
       "「10MBまで」などの提出の決まりにPDFが入らない",
@@ -181,7 +181,7 @@ export const MANUAL = [
     note: "PDFはこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "pdf-image", name: "PDF→画像", group: "PDF", who: "all", color: "#7357bd",
+    id: "pdf-image", name: "PDF→画像", group: "PDF", who: "all", color: "#3565c9",
     lead: "PDFのページをPNGやJPGの画像にします。スライドやClassroomに貼りたいときに使います。",
     when: [
       "PDFのページをスライドやドキュメントに貼りたい",
@@ -215,7 +215,7 @@ export const MANUAL = [
     note: "PDFはこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "pdf-extract", name: "PDF文字取り出し", group: "PDF", who: "all", color: "#5157c0",
+    id: "pdf-extract", name: "PDF文字取り出し", group: "PDF", who: "all", color: "#3565c9",
     lead: "PDFや写真の文字を取り出して、コピーやテキスト保存ができます。スキャンしたPDFも読み取れます。",
     when: [
       "PDFの文章をドキュメントに貼りたい",
@@ -250,7 +250,7 @@ export const MANUAL = [
     note: "PDFや写真はこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "pdf-stamp", name: "ページ番号・透かし入れ", group: "PDF", who: "teacher", color: "#1f7f8c",
+    id: "pdf-stamp", name: "ページ番号・透かし入れ", group: "PDF", who: "teacher", color: "#3565c9",
     lead: "PDFの全ページに、ページ番号や「下書き」「見本」などの透かしをまとめて入れます。",
     when: [
       "配布資料やテスト冊子にページ番号を入れたい",
@@ -284,7 +284,7 @@ export const MANUAL = [
     note: "PDFはこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "pdf-grade", name: "PDF一括採点", group: "PDF", who: "teacher", color: "#b04a8c",
+    id: "pdf-grade", name: "PDF一括採点", group: "PDF", who: "teacher", color: "#3565c9",
     lead: "提出された何人分ものPDFをまとめて開いて採点し、1人ずつのPDFにして返却用に保存します。",
     when: [
       "Classroomで集めた課題のPDFを、続けて採点したい",
@@ -321,7 +321,7 @@ export const MANUAL = [
     note: "PDFはこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "photo-fix", name: "写真を直す", group: "写真・画像", who: "all", color: "#b8650f",
+    id: "photo-fix", name: "写真を直す", group: "写真・画像", who: "all", color: "#b84f19",
     lead: "明るさ・色・傾きを直したり、板書やプリントの写真を白くくっきりさせたりします。",
     when: [
       "暗く写った写真を明るくしたい",
@@ -356,7 +356,7 @@ export const MANUAL = [
     note: "写真はこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "image-resize", name: "画像を圧縮", group: "写真・画像", who: "all", color: "#0d7fa8",
+    id: "image-resize", name: "画像を圧縮", group: "写真・画像", who: "all", color: "#b84f19",
     lead: "写真やスクリーンショットのファイルを軽くします。元の画像と見くらべて画質を決められ、「200KB以下」の指定もできます。",
     when: [
       "提出フォームの「○MBまで」に写真が入らない",
@@ -391,7 +391,7 @@ export const MANUAL = [
     note: "撮った場所などの情報（Exif）は取り除かれます。画像はこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "image-annotate", name: "画像に書き込み", group: "写真・画像", who: "all", color: "#b84a28",
+    id: "image-annotate", name: "画像に書き込み", group: "写真・画像", who: "all", color: "#b84f19",
     lead: "スクリーンショットや写真に矢印・文字・図形を書き込んで、PNG画像で保存します。",
     when: [
       "操作の手順書や説明の画像を作りたい",
@@ -427,7 +427,7 @@ export const MANUAL = [
     note: "画像はこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "photo-collage", name: "写真を並べて1枚に", group: "写真・画像", who: "all", color: "#7a4fb5",
+    id: "photo-collage", name: "写真を並べて1枚に", group: "写真・画像", who: "all", color: "#b84f19",
     lead: "何枚かの写真を並べて、題名や名前を入れた1枚の画像にします。",
     when: [
       "実験の前と後の写真をくらべて見せたい",
@@ -462,7 +462,7 @@ export const MANUAL = [
     note: "写真はこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "screenshot-stitch", name: "スクショをつなげる", group: "写真・画像", who: "all", color: "#0b7285",
+    id: "screenshot-stitch", name: "スクショをつなげる", group: "写真・画像", who: "all", color: "#b84f19",
     lead: "スクロールして撮ったスクショを、重なりを消して1枚の長い画像やPDFにつなげます。",
     when: [
       "長いWebページやGoogleドキュメントを1枚の画像にしたい",
@@ -496,7 +496,7 @@ export const MANUAL = [
     note: "スクショはこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "bg-remove", name: "人の背景を消す", group: "写真・画像", who: "all", color: "#9c3d78",
+    id: "bg-remove", name: "人の背景を消す", group: "写真・画像", who: "all", color: "#b84f19",
     lead: "写真に写った人だけを切り抜いて、背景を透明・好きな色・ぼかし・別の写真にします。",
     when: [
       "自己紹介カードやスライドに自分の写真を使いたい",
@@ -531,7 +531,7 @@ export const MANUAL = [
     note: "写真はこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "photo-info", name: "写真の情報を見る・消す", group: "写真・画像", who: "all", color: "#56677a",
+    id: "photo-info", name: "写真の情報を見る・消す", group: "写真・画像", who: "all", color: "#b84f19",
     lead: "写真に入っている撮った場所（位置情報）・日時・機種を見て、消してから保存します。",
     when: [
       "SNSやホームページに写真をのせる前に確かめたい",
@@ -562,7 +562,7 @@ export const MANUAL = [
     note: "写真はこのChromebookの中だけで調べ、どこにも送信しません。",
   },
   {
-    id: "file-rename", name: "ファイル名を連番に", group: "写真・画像", who: "all", color: "#3b6e8f",
+    id: "file-rename", name: "ファイル名を連番に", group: "写真・画像", who: "all", color: "#b84f19",
     lead: "写真やPDFなどのファイルの名前を「遠足_001.jpg」のような連番にまとめて変えます。",
     when: [
       "遠足や行事の写真に「遠足_001」のような名前をそろえて付けたい",
@@ -596,7 +596,7 @@ export const MANUAL = [
     note: "ファイルはこのChromebookの中だけで処理され、どこにも送信されません。名簿は保存されません。",
   },
   {
-    id: "kaotori", name: "かおトリ", group: "写真・画像", who: "teacher", color: "#1f7a5a",
+    id: "kaotori", name: "かおトリ", group: "写真・画像", who: "teacher", color: "#b84f19",
     lead: "集合写真から1人ずつ顔を切り抜いたり、証明写真を作ったり、顔や名札にモザイクを入れたりします。",
     when: [
       "集合写真から名簿用の顔写真を作りたい",
@@ -631,7 +631,7 @@ export const MANUAL = [
     note: "写真はこのChromebookの中だけで処理し、インターネットには送りません。顔のデータも保存しません。",
   },
   {
-    id: "video-frame", name: "動画から写真", group: "動画・GIF", who: "all", color: "#0f766e",
+    id: "video-frame", name: "動画から写真", group: "動画・GIF", who: "all", color: "#b0306a",
     lead: "動画の好きな場面を写真に切り出します。1コマ送りや、何秒ごとのまとめて切り出しもできます。",
     when: [
       "体育のフォームを連続写真にしたい",
@@ -665,7 +665,7 @@ export const MANUAL = [
     note: "動画はこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "gif-maker", name: "写真をつなげてGIF", group: "動画・GIF", who: "all", color: "#c4533a",
+    id: "gif-maker", name: "写真をつなげてGIF", group: "動画・GIF", who: "all", color: "#b0306a",
     lead: "写真やカメラで撮ったコマをつなげて、動くGIF（コマ撮りアニメ）を作ります。",
     when: [
       "パラパラまんがやコマ撮りアニメを作りたい",
@@ -699,7 +699,7 @@ export const MANUAL = [
     note: "写真はこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "kaokakushi", name: "かおかくし", group: "動画・GIF", who: "teacher", color: "#c2571a",
+    id: "kaokakushi", name: "かおかくし", group: "動画・GIF", who: "teacher", color: "#b0306a",
     lead: "動画に写った顔を自動で見つけて追いかけ、モザイク・ぼかし・目線を入れたMP4を作ります。",
     when: [
       "行事の動画を保護者や学校のサイトで共有したい",
@@ -734,7 +734,7 @@ export const MANUAL = [
     note: "動画はこのChromebookの中だけで処理し、インターネットには送りません。自動の検出は完ぺきではありません。",
   },
   {
-    id: "pdf-booklet", name: "冊子印刷", group: "印刷・行事", who: "teacher", color: "#8a6236",
+    id: "pdf-booklet", name: "冊子印刷", group: "印刷・行事", who: "teacher", color: "#1a7d79",
     lead: "PDFのページを、両面印刷して半分に折ると冊子（中とじ）になる順番に並べかえます。",
     when: [
       "テストの問題冊子やしおりを作りたい",
@@ -769,7 +769,7 @@ export const MANUAL = [
     note: "PDFはこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "poster-print", name: "大きく分けて印刷", group: "印刷・行事", who: "all", color: "#2f7d5b",
+    id: "poster-print", name: "大きく分けて印刷", group: "印刷・行事", who: "all", color: "#1a7d79",
     lead: "1枚の画像を何枚かの紙に分けて印刷します。貼り合わせると大きな掲示物になります。",
     when: [
       "スライドや絵を模造紙くらいの大きさにしたい",
@@ -802,7 +802,7 @@ export const MANUAL = [
     note: "画像はこのChromebookの中だけで処理され、どこにも送信されません。",
   },
   {
-    id: "paper-maker", name: "方眼紙・罫線プリント", group: "印刷・行事", who: "all", color: "#6b7d2a",
+    id: "paper-maker", name: "方眼紙・罫線プリント", group: "印刷・行事", who: "all", color: "#1a7d79",
     lead: "方眼紙・罫線・英語の4線・漢字のマス・座標・五線譜を、印刷できるPDFにします。",
     when: [
       "グラフ用紙や方眼紙がすぐにほしい",
@@ -836,7 +836,7 @@ export const MANUAL = [
     note: "オフラインでも動きます。",
   },
   {
-    id: "field-layout", name: "校庭・体育館の配置図", group: "印刷・行事", who: "all", color: "#3d7d2b",
+    id: "field-layout", name: "校庭・体育館の配置図", group: "印刷・行事", who: "all", color: "#1a7d79",
     lead: "運動会や入学式・卒業式など行事の説明書に載せる、校庭や体育館の配置図を作ります。コーン・テント・いすの列・ステージ・矢印などを置いて、種目ごとの図を画像やPDFで保存できます。",
     when: [
       "運動会の種目ごとの配置図を作りたい",
@@ -875,7 +875,7 @@ export const MANUAL = [
     note: "図はこのChromebookの中だけで作られ、どこにも送信されません。",
   },
   {
-    id: "lottery", name: "くじ引き・班分け", group: "教室で映す", who: "all", color: "#c2255c",
+    id: "lottery", name: "くじ引き・班分け", group: "教室で映す", who: "all", color: "#507a00",
     lead: "ルーレット・あみだくじ・めくるくじ・順番決めで、係や順番をくじで決めます。名簿から班分けや席替えもできます。中身は名前・係・番号など何でも入れられます。",
     when: [
       "係や当番、発表する人を、くじで公平に決めたい",
@@ -918,7 +918,7 @@ export const MANUAL = [
     note: "中身はこのブラウザの中だけに保存され、どこにも送信されません。",
   },
   {
-    id: "class-screen", name: "授業の画面", group: "教室で映す", who: "teacher", color: "#9c36b5",
+    id: "class-screen", name: "授業の画面", group: "教室で映す", who: "teacher", color: "#507a00",
     lead: "声の大きさメーター・信号・サイコロ・得点板を、教室のスクリーンに大きく映せます。",
     when: [
       "グループ活動の声の大きさを目で見せたい",
@@ -951,7 +951,7 @@ export const MANUAL = [
     note: "マイクの音は大きさを測るだけで、録音も送信もしません。",
   },
   {
-    id: "timer", name: "タイマー・ポモドーロ", group: "教室で映す", who: "all", color: "#c03a2a",
+    id: "timer", name: "タイマー・ポモドーロ", group: "教室で映す", who: "all", color: "#507a00",
     lead: "勉強時間やテスト練習の時間を計れます。タイマー・ポモドーロ・ストップウォッチの3つがあります。",
     when: [
       "テスト練習や活動の時間を計りたい",
@@ -985,7 +985,7 @@ export const MANUAL = [
     note: "オフラインでも動きます。",
   },
   {
-    id: "qr-maker", name: "QRコード作成", group: "教室で映す", who: "all", color: "#475569",
+    id: "qr-maker", name: "QRコード作成", group: "教室で映す", who: "all", color: "#507a00",
     lead: "URLや文字からQRコードの画像を作ります。Googleフォームやスライドを配るときに使えます。",
     when: [
       "アンケートのURLを教室で配りたい",
@@ -1019,7 +1019,7 @@ export const MANUAL = [
     note: "入れた文字はこのChromebookの中でQRコードになり、どこにも送信されません。",
   },
   {
-    id: "calc", name: "関数電卓・グラフ", group: "勉強の道具", who: "all", color: "#3565c9",
+    id: "calc", name: "関数電卓・グラフ", group: "勉強の道具", who: "all", color: "#6a4bc4",
     lead: "三角関数・累乗などの計算ができ、y = f(x) のグラフもかけます。",
     when: [
       "数学や理科の計算をしたい",
@@ -1054,7 +1054,7 @@ export const MANUAL = [
     note: "式や履歴はこのブラウザに保存されます。オフラインでも動きます。",
   },
   {
-    id: "typing", name: "タイピング練習", group: "勉強の道具", who: "student", color: "#1e3a8a",
+    id: "typing", name: "タイピング練習", group: "勉強の道具", who: "student", color: "#6a4bc4",
     lead: "日本語（ローマ字入力）と英語のタイピングを練習します。自分で決めたことばでも練習できます。",
     when: [
       "キーボードを速く正しく打てるようになりたい",
@@ -1088,7 +1088,7 @@ export const MANUAL = [
     note: "記録はこのブラウザの中だけに保存されます。",
   },
   {
-    id: "char-count", name: "文字数カウンター", group: "勉強の道具", who: "all", color: "#4a6fa5",
+    id: "char-count", name: "文字数カウンター", group: "勉強の道具", who: "all", color: "#6a4bc4",
     lead: "作文やレポートの字数を数えます。原稿用紙で何枚分か、目標まであと何字かもわかります。",
     when: [
       "作文や感想文が「○字以上」に足りているか確かめたい",
@@ -1121,7 +1121,7 @@ export const MANUAL = [
     note: "文章はこのブラウザの中だけに残り、どこにも送信しません。",
   },
   {
-    id: "todo", name: "時間割・課題チェックリスト", group: "勉強の道具", who: "student", color: "#2b8463",
+    id: "todo", name: "時間割・課題チェックリスト", group: "勉強の道具", who: "student", color: "#6a4bc4",
     lead: "時間割と課題の締め切りをブラウザに保存して、やることを管理します。",
     when: [
       "自分の時間割をChromebookで見られるようにしたい",
@@ -1154,7 +1154,7 @@ export const MANUAL = [
     note: "データはこのブラウザの中だけに保存され、どこにも送信されません。",
   },
   {
-    id: "date-calc", name: "日付の計算", group: "勉強の道具", who: "all", color: "#d9480f",
+    id: "date-calc", name: "日付の計算", group: "勉強の道具", who: "all", color: "#6a4bc4",
     lead: "何日後・何日前の日付、2つの日付のあいだの日数、行事まであと何日かがわかります。",
     when: [
       "「今日から30日後」が何日か知りたい",
@@ -1186,7 +1186,7 @@ export const MANUAL = [
     note: "オフラインでも動きます。",
   },
   {
-    id: "unit-convert", name: "単位の換算", group: "勉強の道具", who: "all", color: "#6a4c93",
+    id: "unit-convert", name: "単位の換算", group: "勉強の道具", who: "all", color: "#6a4bc4",
     lead: "長さ・重さ・面積・体積・時間・速さ・温度・データ量の単位を変えます。",
     when: [
       "km を m に、℃ を ℉ になど、単位をさっと変えたい",
