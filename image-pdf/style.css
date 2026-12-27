@@ -72,7 +72,7 @@ body {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); /* wide enough for the 5 buttons in one row */
   gap: 20px;
   max-width: 1200px;
   margin: 0 auto;
@@ -135,7 +135,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
 .sheet.gray img { filter: grayscale(1) contrast(1.25); }
 .sheet.scan img { filter: grayscale(1) brightness(1.15) contrast(1.8); }
 
-.card-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.card-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin-top: auto; } /* buttons line up at the bottom of every card */
 .card-num {
   position: absolute;
   top: 6px; left: 6px;

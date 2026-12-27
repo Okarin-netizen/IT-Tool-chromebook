@@ -54,8 +54,9 @@ h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 .drop{display:block;border:2px dashed var(--line);border-radius:var(--radius);padding:16px;text-align:center;cursor:pointer;color:var(--muted);transition:.15s}
 .drop strong{color:var(--accent);display:block}
 .drop.over,.drop:hover{border-color:var(--accent);background:var(--accent-soft)}
-.seg{display:flex;border:1px solid var(--line);border-radius: 4px;overflow:hidden;margin-bottom:8px}
-.seg-btn{flex:1;border:0;background:var(--surface);padding:7px 8px;cursor:pointer;white-space:nowrap}
+/* Long labels go to the next row instead of being cut off; the 1px gaps show the line between buttons */
+.seg{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius: 4px;overflow:hidden;margin-bottom:8px}
+.seg-btn{flex:1 1 auto;border:0;background:var(--surface);padding:7px 8px;cursor:pointer;white-space:nowrap}
 .seg-btn.active{background:var(--accent);color:var(--accent-ink)}
 .more{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
 .more summary{cursor:pointer;color:var(--accent-on-page);font-size:13px}

@@ -101,9 +101,9 @@ group("format", () => {
   same(formatNumber(-40), "-40", "-40");
   same(formatNumber(-1234.5), "-1,234.5", "-1234.5");
   same(formatNumber(0.000123), "0.000123", "0.000123");
-  same(formatNumber(1e15), "1 × 10^15", "1e15");
-  same(formatNumber(1.5e-7), "1.5 × 10^-7", "1.5e-7");
-  same(formatNumber(-2.5e20), "-2.5 × 10^20", "-2.5e20");
+  same(formatNumber(1e15), "1 × 10¹⁵", "1e15");
+  same(formatNumber(1.5e-7), "1.5 × 10⁻⁷", "1.5e-7");
+  same(formatNumber(-2.5e20), "-2.5 × 10²⁰", "-2.5e20");
 });
 
 if (problems.length) {
