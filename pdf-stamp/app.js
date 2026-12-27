@@ -346,7 +346,7 @@ async function openFiles(list) {
     }
   }
   if (!opened.length) {
-    showStatus(`PDFを開けませんでした: ${failed.join("、")}`, { error: true });
+    showStatus(`PDFを開けませんでした：${failed.join("、")}`, { error: true });
     return;
   }
 

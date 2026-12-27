@@ -154,7 +154,7 @@
     } catch (e) {
       console.error(e);
       if (e.cancelled) alert("グループ分けを中止しました");
-      else alert("グループ分けに失敗しました: " + (e.message || e));
+      else alert("グループ分けに失敗しました：" + (e.message || e));
     } finally {
       busy.hide();
       K.resetCancel();
@@ -205,7 +205,7 @@
       }
     } catch (e) {
       if (e.cancelled) alert("見本写真の読み込みを中止しました");
-      else alert("見本写真の読み込みに失敗しました: " + e.message);
+      else alert("見本写真の読み込みに失敗しました：" + e.message);
     } finally {
       busy.hide();
       K.resetCancel();
@@ -218,7 +218,7 @@
       (groups.length
         ? `${matched}人のグループに名前を付けました。`
         : "「顔を比べてグループ分け」を押すと、似ている人に名前が付きます。") +
-      (failed.length ? `　顔が見つからなかった写真: ${failed.join("、")}` : "");
+      (failed.length ? `　顔が見つからなかった写真：${failed.join("、")}` : "");
     render();
   }
   /* 名前が空のグループ（または前に自動で付けたグループ）へ、見本の名前を付ける */
@@ -655,7 +655,7 @@
     } catch (e) {
       console.error(e);
       if (e.cancelled) alert("保存を中止しました");
-      else alert("保存に失敗しました: " + e.message);
+      else alert("保存に失敗しました：" + e.message);
     } finally {
       busy.hide();
       K.resetCancel();
