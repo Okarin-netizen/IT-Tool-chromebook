@@ -555,7 +555,7 @@ function infoText(plan) {
 // Dashed lines with numbers on the preview (not on the saved picture), so seams are easy to find.
 function drawSeamLines(canvas, plan, scale) {
   const ctx = canvas.getContext("2d");
-  const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#0b7285";
+  const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#b84f19";
   ctx.lineWidth = 2;
   ctx.font = 'bold 13px system-ui, "Noto Sans JP", sans-serif';
   seamPlaces(plan).forEach((place, index) => {

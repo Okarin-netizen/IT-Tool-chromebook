@@ -18,7 +18,7 @@ import { OFFLINE } from "../shared/js/vendor.js";
 const SETTINGS_KEY = "pdf-booklet-settings-v1";
 const PREVIEW_PX = 340; // preview width of a sideways sheet, in CSS pixels
 const A4 = { width: 595, height: 842 }; // shown in the help before a PDF is opened
-const ACCENT = "#8a6236"; // the tool's color, for the cover tags on the preview
+const ACCENT = "#1a7d79"; // the tool's color, for the cover tags on the preview
 const THUMB_PX = 72; // width of a page in the page order list, in CSS pixels
 
 const $ = (id) => document.getElementById(id);

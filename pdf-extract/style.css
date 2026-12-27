@@ -1,12 +1,12 @@
 :root {
-  --accent-dark: #4146a2;
+  --accent-dark: #2b53a5;
   --accent-soft: color-mix(in srgb, var(--accent) 14%, #fff);
   --bg: #f2f1ee;
   --bar: #ffffff;
   --text: #111418;
   --muted: #5c5f66;
   --line: #dad7d0;
-  --accent: #5157c0;
+  --accent: #3565c9;
   --accent-text: #ffffff;
   --warn: #b45309;
 }

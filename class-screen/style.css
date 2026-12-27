@@ -5,8 +5,8 @@
   --text: #111418;
   --muted: #5c5f66;
   --line: #dad7d0;
-  --accent: #9c36b5; /* the tool's color: also in icon.svg, manifest.webmanifest and theme-color */
-  --accent-dark: #7e2a93;
+  --accent: #507a00; /* the tool's color: also in icon.svg, manifest.webmanifest and theme-color */
+  --accent-dark: #426400;
   --accent-soft: color-mix(in srgb, var(--accent) 12%, #fff);
   --accent-text: #ffffff;
   --quiet: #2b8463;

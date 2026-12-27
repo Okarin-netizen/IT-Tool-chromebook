@@ -10,8 +10,8 @@
   --text: #111418;
   --muted: #5c5f66;
   --line: #dad7d0;
-  --accent: #1f7f8c;
-  --accent-dark: #186771;
+  --accent: #3565c9;
+  --accent-dark: #2b53a5;
   --accent-soft: color-mix(in srgb, var(--accent) 12%, #fff);
 }
 
