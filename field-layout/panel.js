@@ -225,7 +225,7 @@ function lineRows(item, api) {
   }
   rows.push(row("太さ", segmented("線の太さ", { thin: "細い", normal: "ふつう", thick: "太い" }, item.width, (key) => api.edit((target) => (target.width = key)))));
   if (item.kind === "measure") rows.push(row("長さ", el("span", { className: "value" }, [lengthText(lineLength(item))])));
-  const placeholder = item.kind === "measure" ? "長さの代わりに書く" : "例: 入場";
+  const placeholder = item.kind === "measure" ? "長さの代わりに書く" : "例：入場";
   rows.push(row("ことば", textBox(item.label ?? "", { label: "線に書くことば", placeholder }, api, (value) => api.editLive((target) => (target.label = value)))));
   if (item.kind !== "measure" && !isStraight(item)) rows.push(el("div", { className: "buttons" }, [button("まっすぐにする", api.straighten, { wide: true })]));
   return rows;
@@ -253,7 +253,7 @@ function itemSection(item, api) {
   if (item.type === "text") rows.push(el("div", { className: "row stack" }, ["文字", textBox(item.text, { label: "文字", multiline: true, id: "text-input" }, api, (value) => api.editLive((target) => (target.text = value || " ")))]));
   if (item.type === "number") rows.push(row("番号", numberBox(item.n, { min: 0, max: 999, step: 1, unit: "", label: "番号" }, (value) => api.edit((target) => (target.n = Math.round(value))))));
   rows.push(sizeRow(item, api));
-  if (PARTS[item.type]) rows.push(row("名前", textBox(item.label ?? "", { label: "名前", placeholder: "例: 本部", id: "label-input" }, api, (value) => api.editLive((target) => (target.label = value)))));
+  if (PARTS[item.type]) rows.push(row("名前", textBox(item.label ?? "", { label: "名前", placeholder: "例：本部", id: "label-input" }, api, (value) => api.editLive((target) => (target.label = value)))));
   if (item.type !== "number") rows.push(turnRow(api, item));
   return rows;
 }

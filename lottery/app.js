@@ -190,7 +190,7 @@ function openList(i) {
 }
 
 function addList() {
-  const title = prompt("新しいリストの名前（例: 2年1組、係）", `リスト${shelf.lists.length + 1}`)?.trim();
+  const title = prompt("新しいリストの名前（例：2年1組、係）", `リスト${shelf.lists.length + 1}`)?.trim();
   if (!title) return;
   shelf.lists.push(newList(title));
   openList(shelf.lists.length - 1);

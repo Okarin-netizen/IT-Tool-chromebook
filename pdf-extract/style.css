@@ -113,7 +113,7 @@ body {
 .badge {
   display: inline-block;
   padding: 0 8px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: #e4e6f8;
   color: var(--accent);
   font-size: 12px;

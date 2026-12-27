@@ -755,7 +755,7 @@ function formulaInput(f, i, id, row, msg) {
   input.type = "text";
   input.id = id;
   input.value = f.src;
-  input.placeholder = i === 0 ? "例: x^2-2x-3" : "式を入力";
+  input.placeholder = i === 0 ? "例：x^2-2x-3" : "式を入力";
   input.autocomplete = "off";
   input.spellcheck = false;
   let timer = 0;

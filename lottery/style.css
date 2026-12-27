@@ -186,7 +186,7 @@ body {
 .history li {
   counter-increment: n;
   padding: 2px 12px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--surface);
   border: 1px solid var(--line);
   font-size: 14px;

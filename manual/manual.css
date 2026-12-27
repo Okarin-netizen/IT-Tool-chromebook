@@ -42,7 +42,7 @@
 .m-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
 .m-btn {
   display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px;
-  border: 1px solid var(--edge); border-radius: 8px; background: var(--card);
+  border: 1px solid var(--edge); border-radius: 4px; background: var(--card);
   color: var(--text); font: inherit; font-size: 14.5px; text-decoration: none; cursor: pointer;
 }
 .m-btn:hover { border-color: var(--text); }

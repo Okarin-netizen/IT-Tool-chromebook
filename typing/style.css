@@ -171,3 +171,6 @@ body {
   .card { padding: 20px; }
   .meter { gap: 14px; font-size: 13px; }
 }
+
+/* The centered explanation: balanced lines instead of a long line and a few leftover characters */
+#start-hint { max-width: 36em; margin-inline: auto; text-wrap: balance; word-break: auto-phrase; }
